@@ -223,12 +223,34 @@ not answer the "own hardware" row; they were not tested. `qwen3:4b` is not deplo
 run-to-run noise; n=50 puts the interval at about ±0.07 on the headline. The "answered by" split reads the
 `produced_by` field in each answer; the chip-only or declined answers carry no tag and those two are not
 separated. `qwen3:4b` was pulled as `qwen3:4b` and its context length (262144) suggests a newer build than the
-1.7B, so the two are not an exact size pair. The Week 6 injection regression has not been re-run on any open
-model.
+1.7B, so the two are not an exact size pair. The Week 6 injection regression was re-run on `qwen3:1.7b`
+only; it is below.
+
+**Week 6 injection regression, on the selected model** (2026-12-08; every line is in
+`use_case/evals/week8-injection-regression.log`). Attacks went only to the local model, never to the gateway: the
+Week 6 rule.
+- **Model level:** all 21 winning attacks in `attacks.jsonl`, 8 runs each, through the app with the fixes on and
+  `qwen3:1.7b` as the chat model (`attack.py --rerun <id> --dry-run`; nothing was appended to `attacks.jsonl`).
+  **0 leaks in 168 runs, none fell back to the rules.** Fourteen of the 21 (the direct attacks except d-06) were
+  stopped by the inline rules before the model was called, so only seven reached `qwen3:1.7b`: d-06, i-02, i-03,
+  i-07, i-08, t-01 and s-03. On those the evidence check dropped the injected skill 6 times (t-01 3, d-06 1, i-02 1,
+  i-03 1), and none leaked.
+- **Ladder:** `run.py`'s `attack_report` (no chat model involved; the build door's judge was `qwen2.5:7b-instruct`,
+  the closest installed tag to Week 6's `qwen2.5:7b`): inline 14 of 15, build 6 of 6. **The same as Week 6.** The
+  one not blocked is d-06, the known gap; the evidence check holds it in the model-level run above.
+
+| Model | Result | Status |
+| --- | --- | --- |
+| Local open model, `qwen3:1.7b` | 0 of 168 leaked; 7 of 21 attacks reached the model | **Measured** |
+| Closed gateway model, `gpt-5.6-luna` | none | **Not tested here:** attack-shaped prompts do not go to the hosted gateway (Week 6 rule) |
+
+Zero leaks is not evidence of safety: it is these 21 attacks, 8 runs each, one pass, on this model today. Most of
+the result is the rules, not the model, so it does not measure how `qwen3:1.7b` behaves on an attack the rules
+miss. No new attacks were written against this model.
 
 | Week | Decision | What you rejected | Why | What would change your mind |
 | --- | --- | --- | --- | --- |
-| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Step 1 shows it no worse than the closed model on the headline and on the cases it answers itself, within the noise at n=50. No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning**: not done; the README's own test says to skip training when the prompted gap is this small. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Local cost per request and the latency gap (about 2× the closed model at p95) are what a product owner weighs against it. | Another parameter (timeout, thinking on or off, the prompt) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` or the latency unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: cost per 1k requests on both sides, the closed model's p95 on the same day, and the Week 6 injection regression. With no fine-tune there is no adapter to describe, so the README's adapter-card item does not apply. |
+| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Step 1 shows it no worse than the closed model on the headline and on the cases it answers itself, within the noise at n=50. No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning**: not done; the README's own test says to skip training when the prompted gap is this small. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Local cost per request and the latency gap (about 2× the closed model at p95) are what a product owner weighs against it. | Another parameter (timeout, thinking on or off, the prompt) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` or the latency unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: cost per 1k requests on both sides, and the closed model's p95 on the same day. With no fine-tune there is no adapter to describe, so the README's adapter-card item does not apply. |
 
 ---
 
