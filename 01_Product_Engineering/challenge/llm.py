@@ -28,6 +28,13 @@ MODEL = os.getenv("LLM_MODEL", "gpt-4.1-mini")
 API_BASE = os.getenv("LLM_API_BASE")  # only needed for self-hosted / gateway endpoints
 EXTRA_HEADERS = json.loads(os.getenv("LLM_EXTRA_HEADERS") or "{}")
 
+# Embeddings have their own endpoint so the chat model can move (to a local open model, TC8)
+# while retrieval stays put. Unset, each falls back to its LLM_ twin, so nothing changes until
+# you set them. Once LLM_API_BASE points somewhere else, set both of these or embeddings follow it.
+EMBED_API_BASE = os.getenv("EMBED_API_BASE") or API_BASE
+EMBED_EXTRA_HEADERS = (json.loads(os.environ["EMBED_EXTRA_HEADERS"]) if os.getenv("EMBED_EXTRA_HEADERS")
+                       else EXTRA_HEADERS)
+
 SYSTEM_PROMPT = os.getenv(
     "SYSTEM_PROMPT",
     "You are a helpful assistant. Be concise and concrete.",

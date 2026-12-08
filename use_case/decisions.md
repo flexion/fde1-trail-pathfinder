@@ -146,6 +146,65 @@ request on the gateway). Spec: `use_case/specs/procedural-memory.md`.*
 | --- | --- | --- | --- | --- |
 | 7 | **Procedural memory: which wiki sections backed a credited skill for this kind of work.** `procedures.py`, SQLite, one table. The key (`subject`) is the skill the wiki index ranks first for each of her sentences; the value is up to 2 wiki section ids per credited skill. On the next request with the same subject, those sections go to the model up front in a message of their own, and it searches only for what they miss. Off unless `SUGGEST_MEMORY` names the file. Tool way only. | **Semantic** (stable facts about her): there are no users or logins to hang facts on, and the page promises "nothing you enter is saved". **Episodic** (a log of what happened per request): the strongest answer to "why did it suggest that?", but a kept log of her requests breaks the same promise; the truthfulness test keeps an in-process log for the length of one request instead. **Storing model-written search queries** as the procedure: they copy her words (t-ai1-13's query repeats "work-day sign-ups"), so rows hold closed-vocabulary ids only, checked on write. **FTS or a vector store**: recall is an exact lookup on a key; there is nothing to rank. | It is the one kind with work to save: every request re-derived which sections matter, at 5–10 searches. Median tokens over 12 pairs, attempt one → two: **6,301 → 4,187 (34% fewer)**; searches 8 → 1–4 on the single-topic requests. Truthfulness: 43 of 48 source claims supported by the log, 1 contradicted, 4 with no source (**0.90**). **Staleness:** supersede-on-write (one live row per subject; a unique partial index enforces it) **and** a validity window keyed on the wiki: each row carries a hash of the 220 sections it was learned against, and a row from another version is never recalled, so a wiki edit retires every procedure at once. Recency is not used. Only skills that passed the quote check and `backed()` are written, so a poisoned section that once got through cannot outlive its fix. **Leakage:** no logins, but the store is shared by every visitor, so visitor B is handed what visitor A taught it. The leakage test runs A's request through the real write path and asserts no 3-word run of her text reaches a row, and that a write of her text, or of a query copying it, is refused. Recall at 10/100/1,000 live entries: 1.00 at every size, 0.003–0.005 ms. The store is bounded anyway: there are 55 skills, so at most 55 live subjects. | **It failed two of its own criteria.** Cost (A5): on `t-ai1-13`, the multi-topic request, attempt two cost *more*, 2,505 → 4,234 tokens: the remembered block (up to 7 sections) is re-sent on every model call and the model still searched 3 times, because one subject per sentence does not cover a sentence that names three kinds of work. Answer quality (A7): `t-ai1-05` lost `jobsite-safety` on attempt two in 2 of 3 pairs. That is "memory made it worse": a remembered set that answered the request well enough that the model stopped looking for the rest. Before it ships: one section per skill instead of two, and no recall when the remembered block is bigger than the searches it replaces. **Before/after on the Week 4 numbers (2026-11-23, same 50 cases, same day; memory off vs a store warmed by one pass over the same 50, which is the best case for memory):** `judge_related` 0.88 [0.78, 0.96] → 0.90 [0.82, 0.98]; `declines_when_it_should` 1.00 → 0.98 (one case stopped declining); `quote_is_a_phrase` 0.82 → 0.92; `labelled_by_source` 0.78 → 0.80; `valid_output` and `decline_wording` unchanged. The intervals overlap almost entirely: on the headline, memory neither helps nor hurts that we can measure at n=50. The sign that it can hurt is elsewhere: the evidence check dropped **3** model suggestions with memory on and **0** with it off. The remembered sections led the model to name skills her words do not support, and the check from Week 6 is what stopped them reaching her. Conflict slice (`conflict_eval.py`): `text_beats_chips` 0.67 → 0.72, `found_skills` 0.61 → 0.60, 3 runs each, within run-to-run noise. So it stays off by default. Switch to episodic if the product owner rules that a per-request log may be kept; the page copy changes first. |
 
+## Week 8 — the open model
+
+*Step 1 only: the prompted open model, before any training. Measured 2026-12-07/08 with
+`use_case/evals/prompted_open.py`, one run per model, same 50 cases, same scorers and same `endpoint` as
+`baseline.json` (fingerprint `f93aa41342d910bb`, so `harness.compare()` reports the runs as comparable).
+Result files: `week8-prompted-<model>.json`. The closed-model baseline (`baseline.json`, 2026-11-10) was
+not re-run and not touched.*
+
+**What changed to make the run possible, and nothing else.** Only the chat model moves, to Ollama on this
+Mac. The judge (`claude-sonnet-5-5`) and the embeddings stay on the gateway, so the model is the one thing
+that differs. That took two changes: `EMBED_API_BASE` / `EMBED_EXTRA_HEADERS` in `llm.py` (they fall back to
+the `LLM_*` values, so the closed run behaves as before), and a runner that pins the judge to the gateway,
+because the judge reads `LLM_API_BASE` too and, pointed at Ollama, would score every case 0 without error.
+Thinking was left on, each model's default.
+
+| | Closed baseline | Open, prompted: `qwen3:1.7b` | Open, prompted: `LFM2.5-350M` (Q8_0) | `qwen3:4b` |
+| --- | --- | --- | --- | --- |
+| **Eval score**, `judge_related` [95% CI] | 0.90 [0.80, 0.98] | 0.92 [0.84, 0.98] | 0.98 [0.94, 1.00] | 0.94 [0.86, 1.00] |
+| Answered by: model / keyword rules / chip-only or declined | 19 / 11 / 20 | 22 / 10 / 18 | **7** / 25 / 18 | **0** / 31 / 19 |
+| `judge_related` on the cases the model answered | 0.84 (19) | 0.86 (22) | 1.00 (7) | none answered |
+| `labelled_by_source` | 0.80 | 0.76 | **0.24** | 0.10 |
+| `declines_when_it_should` | 1.00 | 0.92 | 0.92 | 0.96 |
+| p95 latency per case (measured) | 9.3 s | 17.7 s | 2.7 s | 60.1 s: the 60 s timeout |
+| Cost per 1k requests | **not filled in** | $0 per token; hardware and power not measured | same | n/a |
+| Where it runs | Flexion LLM gateway (Bedrock) | Ollama on one developer Mac | same | same |
+
+**How to read it.**
+1. **The headline alone is not the finding, because the keyword rules answer 11 to 31 of the 50 cases and
+   score well on it.** The rules rarely suggest anything the judge calls unrelated, so a pipeline that mostly falls
+   back scores high. The 0.98 for `LFM2.5-350M` and the 0.94 for `qwen3:4b` are mostly the rules. The honest
+   comparison is the model-answered row, and `labelled_by_source`, which only credits answers the model gave.
+2. **`qwen3:1.7b` is the one that works.** It answered 22 of 50 itself, against 19 for the closed model, at
+   0.86 on those against 0.84. Its headline difference from the closed model (+0.02) is inside both intervals
+   at n=50, so "no worse" is as far as these numbers go. It is slower (p95 17.7 s against 9.3 s) and dips on
+   `declines_when_it_should` (1.00 → 0.92, 4 cases).
+3. **`LFM2.5-350M` mostly fails to produce an answer the app can use.** It answered 7 of 50 itself, and 25
+   fell to the rules. At least 10 of those fell back on a `JSONDecodeError` (a missing comma, or text after the
+   object); the log shows 10 because only its tail was kept, so the true count may be higher. It also skipped
+   `search_chunks` in a single test call. Why the other fallbacks happened was not checked. Its 1.00 on the 7
+   it did answer is too few cases to read. If the format errors turn out to be most of the 25, a model this
+   small is a candidate for fine-tuning, where the failure is the shape of the output. That is a hypothesis,
+   not tested.
+4. **`qwen3:4b` is not a measurement of the model.** At least 13 model calls logged
+   `Connection timed out after 60.0 seconds` (`suggest.py:366` sets `timeout=60`; the log was a kept tail, so
+   there may be more), and the 54 s mean per case says most cases ran into it. The app never got a model answer
+   (0 of 50), so every case came from the rules or was chip-only. A 4B model with thinking on does not fit a 60-second turn on this
+   laptop. It stays in the table as a failed attempt for latency. Its quality is **unmeasured**, not 0.94.
+
+**Caveats.** One run per model at the default temperature (0.6 for `qwen3:1.7b`), so differences of a few
+points are within run-to-run noise; n=50 puts the interval at about ±0.07 on the headline. The "answered by"
+split reads the `produced_by` field in each answer; the chip-only or declined answers carry no tag, and those two
+are not separated. `qwen3:4b` was pulled as `qwen3:4b` and its context length (262144) suggests a newer
+build than the 1.7B, so the two are not an exact size pair. The Week 6 injection regression has not been
+re-run on any open model.
+
+| Week | Decision | What you rejected | Why | What would change your mind |
+| --- | --- | --- | --- | --- |
+| 8 | **Not decided yet: whether to fine-tune.** Step 1 says a prompted `qwen3:1.7b` is no worse than the closed model on the headline and on the cases it answers itself, within the noise at n=50, so the next question is what training would buy, not whether the open model can work. No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" below is not yet defined. | **`LFM2.5-350M`, prompted**: it answered 7 of 50. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **Reporting the headline alone**: it rewards the rules fallback. | The smallest model that passes is the one to ship, and `qwen3:1.7b` is the smallest tested that answers the cases itself. Local cost per request and the latency gap (about 2× the closed model at p95) are what a product owner weighs against it. | Fine-tune if `LFM2.5-350M`'s format errors are the only thing in the way (train on message pairs, `why` dropped, and check one formatted example first). Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: cost per 1k requests on both sides, the closed model's p95 on the same day, and the Week 6 injection regression. |
+
 ---
 
 The last column is the one people skip and the one people ask about. "We chose

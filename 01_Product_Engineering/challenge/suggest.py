@@ -153,13 +153,13 @@ _embed_cache: dict[str, list[float]] = {}
 def _embed_one(text: str) -> list[float]:
     import litellm
 
-    from llm import API_BASE, EXTRA_HEADERS
+    from llm import EMBED_API_BASE, EMBED_EXTRA_HEADERS
 
     kwargs = {"model": EMBED_MODEL, "input": [text], "timeout": 60}
-    if API_BASE:
-        kwargs["api_base"] = API_BASE
-    if EXTRA_HEADERS:
-        kwargs["extra_headers"] = EXTRA_HEADERS
+    if EMBED_API_BASE:
+        kwargs["api_base"] = EMBED_API_BASE
+    if EMBED_EXTRA_HEADERS:
+        kwargs["extra_headers"] = EMBED_EXTRA_HEADERS
     return litellm.embedding(**kwargs).data[0]["embedding"]
 
 
