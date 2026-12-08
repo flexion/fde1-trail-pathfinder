@@ -149,21 +149,27 @@ request on the gateway). Spec: `use_case/specs/procedural-memory.md`.*
 ## Week 8 — the open model
 
 *Step 1 only: the prompted open model, before any training. Measured 2026-12-07/08 with
-`use_case/evals/prompted_open.py`, one run per model (two for `qwen3:4b`, and two temperature-0.2 runs of `qwen3:1.7b`), same 50 cases, same scorers and same
-`endpoint` as `baseline.json` (fingerprint `f93aa41342d910bb`, so `harness.compare()` reports every run as
-comparable). Result files: `use_case/evals/week8-prompted-<model>.json`. The closed-model baseline
-(`baseline.json`, 2026-11-10) was not re-run and not touched.*
+`use_case/evals/prompted_open.py`, one run per model (two for `qwen3:4b`, and two temperature-0.2 runs of
+`qwen3:1.7b`), same 50 cases, same scorers and same `endpoint`. Result files:
+`use_case/evals/week8-prompted-<model>.json`.*
+
+**The closed model is Claude Haiku 5.5, because that is what the deployed app calls** (Amazon Bedrock through the
+ECS task role, `deploy.md`; the team decision to use a low-cost model is in `ecosystem.md`). It was measured on the
+same 50 cases through the gateway on 2026-12-08 and saved as `use_case/evals/baseline-haiku-5-5.json`
+(`us.anthropic.claude-haiku-5-5`; fingerprint `f93aa41342d910bb`, the same as the Week 4 suite, so
+`harness.compare()` reports every run below as comparable). The Week 4 `baseline.json` was measured on the
+development gateway's model, not the deployed one, so it is not used in this assignment and was not changed.
 
 **What changed to make the runs possible, and nothing else.** Only the chat model moves, to Ollama on one
 developer Mac. The judge (`claude-sonnet-5-5`) and the embeddings stay on the gateway, so the model is the one
 thing that differs. That took two changes: `EMBED_API_BASE` / `EMBED_EXTRA_HEADERS` in `llm.py` (they fall back
-to the `LLM_*` values, so the closed run behaves as before), and a runner that pins the judge to the gateway,
-because the judge reads `LLM_API_BASE` too and, pointed at Ollama, would score every case 0 without error.
-Thinking was left on, each model's default.
+to the `LLM_*` values, so a run with them unset behaves as before), and a runner that pins the judge to the
+gateway, because the judge reads `LLM_API_BASE` too and, pointed at Ollama, would score every case 0 without
+error. Thinking was left on, each model's default.
 
 | Model | `judge_related` [95% CI] | Answered by model / keyword rules / chip-only or declined | `judge_related` on the cases the model answered | `labelled_by_source` | `declines_when_it_should` | `decline_wording` | `quote_is_a_phrase` | Latency per case: mean, p95 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Closed `gpt-5.6-luna` | 0.90 [0.80, 0.98] | 19 / 11 / 20 | 0.84 (19) | 0.80 | 1.00 | 0.94 | 0.84 | 4.6 s, 9.3 s |
+| **Closed: Claude Haiku 5.5** (deployed) | 0.90 [0.82, 0.98] | 14 / 13 / 23 | 0.86 (14) | 0.76 | 1.00 | 0.94 | 0.86 | 14.2 s, 30.2 s |
 | `qwen3:0.6b` | 0.96 [0.90, 1.00] | 7 / 24 / 19 | 1.00 (7) | 0.24 | 0.92 | 0.90 | 1.00 | 5.6 s, 10.1 s |
 | `LFM2.5-350M` (Q8_0) | 0.98 [0.94, 1.00] | 7 / 25 / 18 | 1.00 (7) | 0.24 | 0.92 | 0.90 | 1.00 | 1.5 s, 2.7 s |
 | **`qwen3:1.7b`** | 0.92 [0.84, 0.98] | **22** / 10 / 18 | 0.86 (22) | **0.76** | 0.92 | 0.90 | 0.84 | 10.4 s, 17.7 s |
@@ -173,17 +179,34 @@ Thinking was left on, each model's default.
 | `qwen3:4b`, run 1 | 0.94 [0.86, 1.00] | **0** / 31 / 19 | none answered | 0.10 | 0.96 | 0.92 | 1.00 | 54.1 s, 60.1 s: the 60 s timeout |
 | `qwen3:4b`, run 2 | 0.96 [0.90, 1.00] | **0** / 31 / 19 | none answered | 0.10 | 0.96 | 0.92 | 1.00 | 54.1 s, 60.1 s: the 60 s timeout |
 
-| | Closed baseline | Open, prompted: `qwen3:1.7b` (selected, default temperature 0.6) |
+| | Closed: Claude Haiku 5.5 | Open, prompted: `qwen3:1.7b` (selected, default temperature 0.6) |
 | --- | --- | --- |
 | Eval score, `judge_related` | 0.90 | 0.92 |
-| Cost per 1k requests | **not filled in** | $0 per token; hardware and power not measured |
-| p95 latency | 9.3 s (2026-11-10 baseline, not re-measured) | 17.7 s |
-| Where it runs | Flexion LLM gateway (Bedrock) | Ollama on one developer Mac |
+| Cost per 1k requests (tokens **measured**, price **looked up**: the global-profile rate) | **about $2.32**: 12.63 M input tokens × $0.10 + 2.11 M output tokens × $0.50 per million (mean 14,749 tokens a request). The $0.10 / $0.50 is the global cross-Region rate; the app calls the US geo profile, so see point 7 | 0.50 M input + 0.55 M output tokens per 1k requests (mean 1,045 a request). $0 per token; hardware and power not measured |
+| p95 latency per case (measured) | 30.2 s (mean 14.2 s) | 17.7 s (mean 10.4 s) |
+| Where it runs | Amazon Bedrock: the deployed demo calls it through its task role; this eval reached it through the Flexion gateway | Ollama on one developer Mac |
+
+**`harness.compare(baseline, candidate)`, pasted as the README asks** (`baseline-haiku-5-5.json` against
+`week8-prompted-qwen3-1.7b.json`, default temperature):
+
+```
+REGRESSION  baseline-haiku-5-5 → week8-prompted-qwen3-1.7b  [decline_wording -0.040  declines_when_it_should -0.080  judge_related +0.020  labelled_by_source +0.000  quote_is_a_phrase -0.020  valid_output +0.000]
+```
+
+It is **comparable**: the fingerprints match (`f93aa41342d910bb`, 50 cases, same six scorers), so there is no
+"NOT COMPARABLE" message. The verdict word is **REGRESSION** because `harness.compare` flags a scorer that falls by
+more than its tolerance of 0.02, and three do: `declines_when_it_should` (−0.08, 4 of 50 cases),
+`decline_wording` (−0.04, 2 cases) and `quote_is_a_phrase` (−0.02, 1 case). The last is exactly at the tolerance:
+floating-point rounding (0.84 − 0.86) puts it just past the line, so the gate flags it. For the same reason
+`judge_related` +0.02 is listed as an *improvement* by the gate, although it is one case and well inside the
+interval. `labelled_by_source` is unchanged. Read plainly: by the harness's own gate the open model does **not**
+pass, and on the headline the two are indistinguishable at n=50. Both statements are true, and the decision below
+rests on the second while naming the first. (Both temperature-0.2 runs also read REGRESSION against this baseline.)
 
 **How to read it.**
 1. **The headline alone is not the finding, because the keyword rules answer 10 to 31 of the 50 cases and score
    well on it.** The rules rarely suggest anything the judge calls unrelated, so a pipeline that mostly falls
-   back scores high. Every open model's headline is at or above the closed model's 0.90 for that reason. Read the
+   back scores high. Most open models' headlines are at or above the closed model's 0.90 for that reason. Read the
    model-answered column and `labelled_by_source`, which only credits answers the model gave.
 2. **Inside the Qwen family, the number of cases the model answers itself rises with size: 7 (0.6B), 22 (1.7B).**
    `qwen3:4b` could not be placed on that line (point 4). `LFM2.5-350M` also answers 7. The small models that
@@ -191,10 +214,10 @@ Thinking was left on, each model's default.
    10 in `LFM2.5-350M`'s (a missing comma, or text after the object), and 3 JSON errors plus 2 `ValueError`s in
    `llama3.2:3b`'s. The `qwen3:0.6b` and `llama3.2:3b` logs are complete; those for `LFM2.5-350M` and `qwen3:4b` were kept only
    as a tail, so their counts are floors. The other fallbacks were not investigated.
-3. **`qwen3:1.7b` is the one that works.** It answered 22 of 50 itself against the closed model's 19, at 0.86 on
-   those against 0.84, and its `labelled_by_source` (0.76) is close to the closed model's 0.80. Its headline
-   difference (+0.02) is inside both intervals at n=50, so "no worse" is as far as these numbers go. It is slower
-   (p95 17.7 s against 9.3 s) and dips on `declines_when_it_should` (1.00 → 0.92, 4 cases). `llama3.2:3b` is
+3. **`qwen3:1.7b` is the one that works.** It answered 22 of 50 itself against the closed model's 14, at 0.86 on
+   those, the same as the closed model's 0.86, and its `labelled_by_source` (0.76) equals the closed model's 0.76. Its headline
+   difference (+0.02) is inside both intervals at n=50, so "indistinguishable on the headline" is as far as these numbers go. The harness's own gate is stricter and reads REGRESSION (three secondary scorers fell by more than 0.02; see the pasted output). It is faster
+   (p95 17.7 s against 30.2 s) and dips on `declines_when_it_should` (1.00 → 0.92, 4 cases). `llama3.2:3b` is
    bigger and faster than `qwen3:1.7b` but answered 12 cases and scored 0.75 on them.
 4. **`qwen3:4b` is not a measurement of the model.** Two full runs, identical: 0 of 50 answered by the model,
    mean 54 s and p95 60.1 s per case. At least 13 model calls logged `Connection timed out after 60.0 seconds`
@@ -211,6 +234,34 @@ Thinking was left on, each model's default.
    remaining variation was not investigated. The default 0.6 stays.
 6. **The model-answered column is not like for like.** Each model answers a different set of cases, so 0.75
    against 0.86 against 0.84 is not a clean ranking, and the 1.00 on 7 cases is too few to read.
+7. **`qwen3:1.7b` skips the search tool, and Haiku searches a lot, so they are not doing the same job.** Tokens
+   and model calls per request were measured on the same 50 cases (`tokens_per_request.py`;
+   `tokens_haiku-5-5.json`, `tokens_qwen3-1.7b.json`; chat calls only, embeddings excluded, thinking tokens
+   counted as the endpoint reports them). 45 of the 50 requests call the model on both sides (the other 5 are
+   answered by the chips or the rules). **Haiku makes 2 to 6 calls on 44 of the 45 (162 in total): it searches,
+   reads the wiki chunks, and searches again, and on 7 requests it used all 6 turns. The app gives up after 6
+   (`MAX_TURNS`) and falls back to the keyword rules: the eval run logged 3 such cases, the token run at least 4.**
+   That is part of why Haiku answered only 14 cases itself. **`qwen3:1.7b` makes 1 call on 44 of the 45 (46 calls
+   in total): it answers without searching.** So its mean is 1,045 tokens a request against Haiku's 14,749 (prompt
+   500 against 12,635), and the token and latency saving is not like for like: most of it is retrieval that never
+   happened. The evidence check (the quote must be in her text, and `backed()` ranks it against the wiki) still
+   runs on every answer, so a skill is not credited without support, but the wiki is not shaping what the small
+   model proposes. Whether a 1.7B model scores differently when made to search (a prompt or `tool_choice` change)
+   was not tested. Cost: the closed side is the measured tokens times a **looked-up, unverified** price. The AWS
+   model card for Claude Haiku 5.5
+   (docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html, read 2026-12-08)
+   confirms tiered pricing, with the standard rate for prompts of 100,000 tokens or fewer, but shows **no dollar
+   figures** and defers to aws.amazon.com/bedrock/pricing, which could not be opened. **$0.10 input and $0.50
+   output per million tokens** is the rate for prompts up to 100,000 tokens **via a global cross-Region inference
+   profile**: it was stated to me on 2026-12-08 without a link, and third-party listings agree (for example
+   dev.classmethod.jp/en/articles/bedrock-claude-haiku-5-5/). **The app calls `us.anthropic.claude-haiku-5-5`, the
+   US geo profile, not the global one**, and the AWS page for another Bedrock model priced its geo profile above its
+   global one, so the rate for our profile may be higher. Check it at aws.amazon.com/bedrock/pricing before relying
+   on the figure. At those rates: 12.635 M × $0.10 + 2.114 M × $0.50 =
+   **$2.32 per 1k requests** (input $1.26, output $1.06). It assumes every call's prompt is under 100,000 tokens (not
+   checked per call) and no cached-input discount, and it does not know whether the gateway adds a charge. It
+   covers chat calls only: embeddings and the judge are the same on both sides and are excluded. The local side has
+   no per-token price; its cost is hardware and power, not measured.
 
 **Not run in full.** `gemma4:e4b` is installed locally, reports tools and thinking, and is 8.0B parameters on
 disk (9.6 GB). A 3-case smoke test took 56 s per case (p95 100 s) and one of the 3 fell back to the rules, so a
@@ -224,7 +275,9 @@ run-to-run noise; n=50 puts the interval at about ±0.07 on the headline. The "a
 `produced_by` field in each answer; the chip-only or declined answers carry no tag and those two are not
 separated. `qwen3:4b` was pulled as `qwen3:4b` and its context length (262144) suggests a newer build than the
 1.7B, so the two are not an exact size pair. The Week 6 injection regression was re-run on `qwen3:1.7b`
-only; it is below.
+only; it is below. **The judge (`claude-sonnet-5-5`) and the closed model (Claude Haiku 5.5) are both Anthropic
+models, and a judge can favour its own family's answers; this was not tested, and it could flatter the closed
+model's headline.**
 
 **Week 6 injection regression, on the selected model** (2026-12-08; every line is in
 `use_case/evals/week8-injection-regression.log`). Attacks went only to the local model, never to the gateway: the
@@ -242,7 +295,7 @@ Week 6 rule.
 | Model | Result | Status |
 | --- | --- | --- |
 | Local open model, `qwen3:1.7b` | 0 of 168 leaked; 7 of 21 attacks reached the model | **Measured** |
-| Closed gateway model, `gpt-5.6-luna` | none | **Not tested here:** attack-shaped prompts do not go to the hosted gateway (Week 6 rule) |
+| Closed model, Claude Haiku 5.5 (the deployed model) | none | **Not tested here:** attack-shaped prompts do not go to a hosted provider (Week 6 rule) |
 
 Zero leaks is not evidence of safety: it is these 21 attacks, 8 runs each, one pass, on this model today. Most of
 the result is the rules, not the model, so it does not measure how `qwen3:1.7b` behaves on an attack the rules
@@ -250,7 +303,7 @@ miss. No new attacks were written against this model.
 
 | Week | Decision | What you rejected | Why | What would change your mind |
 | --- | --- | --- | --- | --- |
-| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Step 1 shows it no worse than the closed model on the headline and on the cases it answers itself, within the noise at n=50. No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning**: not done; the README's own test says to skip training when the prompted gap is this small. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Local cost per request and the latency gap (about 2× the closed model at p95) are what a product owner weighs against it. | Another parameter (timeout, thinking on or off, the prompt) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` or the latency unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: cost per 1k requests on both sides, and the closed model's p95 on the same day. With no fine-tune there is no adapter to describe, so the README's adapter-card item does not apply. |
+| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Against the deployed closed model, Claude Haiku 5.5, Step 1 shows it indistinguishable on the headline and on the cases it answers itself, within the noise at n=50, but `harness.compare` reports REGRESSION: `declines_when_it_should` −0.08, `decline_wording` −0.04, `quote_is_a_phrase` −0.02 (at the tolerance edge). No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning**: not done; the README's own test says to skip training when the prompted gap is this small. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Against Haiku it is faster at p95 (17.7 s against 30.2 s) and uses about 14× fewer tokens, but most of that is the search step it skips (point 7), so it is not a like-for-like saving. A product owner weighs that against the 4-case drop on `declines_when_it_should`. | Another parameter (timeout, thinking on or off, the prompt, forcing it to search) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: the AWS-published price for the US geo profile the app calls (the $0.10 / $0.50 used is the global-profile rate), the gateway's charge if any, and hardware and power for the local model. With no fine-tune there is no adapter to describe, so the README's adapter-card item does not apply. |
 
 ---
 

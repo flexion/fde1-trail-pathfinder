@@ -27,7 +27,6 @@
     "api_base": "http://localhost:11434",
     "thinking": "model default",
     "tuned": false,
-    "closed_model": "openai/bedrock/gpt-5.6-luna",
     "measured": "2026-12-07",
     "headline_ci": [
       0.84,

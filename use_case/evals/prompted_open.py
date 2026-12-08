@@ -3,6 +3,8 @@
     uv run python use_case/evals/prompted_open.py --limit 3     # smoke test, saves nothing
     uv run python use_case/evals/prompted_open.py               # all 50, saves, compares to baseline.json
     uv run python use_case/evals/prompted_open.py --model ollama_chat/gemma4:e4b
+    uv run python use_case/evals/prompted_open.py --gateway-model openai/bedrock/us.anthropic.claude-haiku-5-5 \
+        --name baseline-haiku-5-5                                  # the closed model the deployed app calls
 
 Same cases, same scorers, same `endpoint` as run.py: only the chat model changes. This never
 writes baseline.json (run.py --save does, and it is the file TC8 is measured against).
@@ -36,7 +38,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", default="ollama_chat/qwen3:1.7b", help="LiteLLM model string for the chat model")
+ap.add_argument("--model", default=None, help="LiteLLM model string for a local chat model (default ollama_chat/qwen3:1.7b)")
+ap.add_argument("--gateway-model", help="run this model through the gateway instead (the closed model); nothing goes local")
+ap.add_argument("--baseline", default="baseline-haiku-5-5.json", help="file in use_case/evals/ to compare against, if it exists")
 ap.add_argument("--api-base", default="http://localhost:11434", help="where the chat model is served")
 ap.add_argument("--limit", type=int, help="first N cases only: a smoke test, nothing is saved")
 ap.add_argument("--name", help="run name (default: week8-prompted-<model>)")
@@ -46,7 +50,6 @@ args = ap.parse_args()
 load_dotenv(ROOT / ".env", override=False)
 GATEWAY_BASE = os.environ.get("LLM_API_BASE")
 GATEWAY_HEADERS = os.environ.get("LLM_EXTRA_HEADERS", "")
-GATEWAY_MODEL = os.environ.get("LLM_MODEL")
 
 from helpers import config  # noqa: E402
 
@@ -58,9 +61,15 @@ os.environ["EMBED_API_BASE"] = GATEWAY_BASE or ""
 os.environ["EMBED_EXTRA_HEADERS"] = GATEWAY_HEADERS
 
 # 3. Only the chat model moves. No gateway key or headers go to the local server.
-os.environ["LLM_MODEL"] = args.model
-os.environ["LLM_API_BASE"] = args.api_base
-os.environ["LLM_EXTRA_HEADERS"] = "{}"
+if args.gateway_model:
+    os.environ["LLM_MODEL"] = args.gateway_model            # the closed model, on the gateway like the judge
+    chat_model, chat_base = args.gateway_model, GATEWAY_BASE
+else:
+    chat_model = args.model or "ollama_chat/qwen3:1.7b"
+    chat_base = args.api_base
+    os.environ["LLM_MODEL"] = chat_model
+    os.environ["LLM_API_BASE"] = chat_base
+    os.environ["LLM_EXTRA_HEADERS"] = "{}"
 
 from helpers import harness as h  # noqa: E402
 from harness import HEADLINE, SCORERS, bootstrap_ci, endpoint, judge_related, load_cases  # noqa: E402
@@ -88,17 +97,15 @@ def main() -> None:
     smoke = args.limit is not None
     if smoke:
         cases = cases[: args.limit]
-    print(f"chat model : {os.environ['LLM_MODEL']} @ {os.environ['LLM_API_BASE']}")
+    print(f"chat model : {chat_model} @ {chat_base}")
     print(f"embeddings : {os.environ['EMBED_API_BASE']}   judge: {eval_harness.JUDGE_MODEL} on the gateway")
-    print(f"closed run : {GATEWAY_MODEL}")
     preflight(cases)
 
-    name = args.name or "week8-prompted-" + args.model.split("/")[-1].replace(":", "-")
+    name = args.name or "week8-prompted-" + chat_model.split("/")[-1].replace(":", "-")
     report = h.run(
         cases, endpoint, {**SCORERS, HEADLINE: judge_related}, name=name,
-        meta={"headline": HEADLINE, "system": "endpoint", "model": args.model, "api_base": args.api_base,
-              "thinking": "model default", "tuned": False, "closed_model": GATEWAY_MODEL,
-              "measured": date.today().isoformat()},
+        meta={"headline": HEADLINE, "system": "endpoint", "model": chat_model, "api_base": chat_base,
+              "thinking": "model default", "tuned": False, "measured": date.today().isoformat()},
         progress=lambda i, n: print(f"  {i}/{n}", end="\r", flush=True),
     )
     seconds = [r.seconds for r in report.results]
@@ -125,7 +132,9 @@ def main() -> None:
         return
     out = h.save(report, HERE / f"{name}.json")
     print(f"saved {out.relative_to(ROOT)}")
-    print(h.compare(h.load(HERE / "baseline.json"), report))
+    base = HERE / args.baseline
+    if base.exists() and base.name != f"{name}.json":
+        print(h.compare(h.load(base), report))
 
 
 if __name__ == "__main__":
