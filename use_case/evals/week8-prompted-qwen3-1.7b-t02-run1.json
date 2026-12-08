@@ -1,0 +1,845 @@
+{
+  "name": "week8-prompted-qwen3-1.7b-t02-run1",
+  "fingerprint": "f93aa41342d910bb",
+  "n": 50,
+  "means": {
+    "valid_output": 1.0,
+    "declines_when_it_should": 0.94,
+    "decline_wording": 0.92,
+    "quote_is_a_phrase": 0.8,
+    "labelled_by_source": 0.72,
+    "judge_related": 0.88
+  },
+  "errors": 0,
+  "seconds": 575.3511368748732,
+  "meta": {
+    "scorers": [
+      "decline_wording",
+      "declines_when_it_should",
+      "judge_related",
+      "labelled_by_source",
+      "quote_is_a_phrase",
+      "valid_output"
+    ],
+    "headline": "judge_related",
+    "system": "endpoint",
+    "model": "ollama_chat/qwen3-1.7b-t02",
+    "api_base": "http://localhost:11434",
+    "thinking": "model default",
+    "tuned": false,
+    "closed_model": "openai/bedrock/gpt-5.6-luna",
+    "measured": "2026-12-08",
+    "headline_ci": [
+      0.78,
+      0.96
+    ],
+    "p95_seconds": 16.29,
+    "produced_by": {
+      "unknown": 18,
+      "rules": 11,
+      "model": 21
+    }
+  },
+  "results": [
+    {
+      "index": 0,
+      "input": "{'backgrounds': ['corps'], 'text': 'Two seasons on a conservation corps crew. Mostly brushing and lopping, dug a lot of water bars and grade dips, some bench cut on new trail. Took the chainsaw class but only bucked a few logs.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'corridor-clearing-pruning-side-cutting-brushing-2', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing: Pruning/ Side-Cutting/ Brushing', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"brushing and lopping\"', 'quote': 'brushing and lopping'}, {'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"water bars and grade dips\"', 'quote': 'water bars and grade dips'}, {'skill_id': 'hand-built-trail-construction', 'category': 'Trail Construction', 'skill': 'Hand-Built Trail Construction', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"bench cut on new trail\"', 'quote': 'bench cut on new trail'}, {'skill_id': 'corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut', 'level': 'Entry', 'confidence': 'check', 'reason': 'You wrote \"only bucked a few logs\"', 'quote': 'only bucked a few logs'}, {'skill_id': 'tread-maintenance-hand-tools', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Hand tools', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'corridor-clearing-power-tools', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing/Site Preparation', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'safety-site-management-2', 'category': 'Trail Maintenance', 'skill': 'Safety/Site Management', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'corridor-clearing-pruning-side-cutting-brushing', 'category': 'Trail Construction', 'skill",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"dug a lot of water bars and grade dips\\\"\",\"quote\":\"dug a lot of water bars and grade dips\",\"level_basis\":null},{\"skill_id\":\"hand-built-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Hand-Built Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"some bench cut on new trail\\\"\",\"quote\":\"some bench cut on new trail\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-pruning-side-cutting-brushing\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Pruning/ Side-Cutting/ Brushing\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"trail-sustainability-principles\",\"category\":\"Trail Construction\",\"skill\":\"Trail Sustainability Principles\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:water-management-drainage-features-2\",\"fram",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 10.38413666607812
+    },
+    {
+      "index": 1,
+      "input": "{'backgrounds': ['military'], 'text': ''}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'jobsite-safety', 'category': 'Crew Management', 'skill': 'Jobsite Safety', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with military service experience', 'quote': None}, {'skill_id': 'crew-management', 'category': 'Crew Management', 'skill': 'Crew Management', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with military service experience', 'quote': None}, {'skill_id': 'crew-training', 'category': 'Crew Management', 'skill': 'Crew Training', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with military service experience', 'quote': None}, {'skill_id': 'communications', 'category': 'Program Administration', 'skill': 'Communications', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with military service experience', 'quote': None}], 'sources': ['framework:competency:jobsite-safety', 'framework:competency:crew-management', 'framework:competency:crew-training', 'framework:competency:communications', 'framework:background:military'], 'framework_version': 'role profiles and competency map 2026-10-20', 'follow_up_prompt': 'Tell us what the work involved so we can confirm which suggestions fit.'}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-management\",\"category\":\"Crew Management\",\"skill\":\"Crew Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-training\",\"category\":\"Crew Management\",\"skill\":\"Crew Training\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"communications\",\"category\":\"Program Administration\",\"skill\":\"Communications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:jobsite-safety\",\"framework:competency:crew-management\",\"framework:competency:crew-training\",\"framework:competency:communications\",\"framework:background:military\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 0.0003406249452382326
+    },
+    {
+      "index": 2,
+      "input": "{'backgrounds': ['forestry'], 'text': 'Four seasons on a hotshot crew. Certified sawyer, ran saw on fuels reduction and hazard trees. Squad boss the last season, ran the morning briefing.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"certified sawyer\" and four seasons of saw work', 'quote': 'certified sawyer', 'level_basis': 'Demonstrate industry standards of safety, PPE use, and implementation for all chainsaw and crosscut activities for non-complex felling and bucking'}, {'skill_id': 'corridor-clearing-felling-tree-removal-chainsaw-crosscut', 'category': 'Trail Construction', 'skill': 'Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"certified sawyer\"', 'quote': 'certified sawyer', 'level_basis': 'Demonstrate industry standards of safety, PPE use, and implementation for all chainsaw and crosscut activities for non-complex felling and bucking'}, {'skill_id': 'crew-management', 'category': 'Crew Management', 'skill': 'Crew Management', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"squad boss the last season\"', 'quote': 'squad boss the last season'}, {'skill_id': 'jobsite-safety', 'category': 'Crew Management', 'skill': 'Jobsite Safety', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"ran the morning briefing\"', 'quote': 'ran the morning briefing', 'level_basis': 'Ensure that all crew members understand the safety plan with consistent safety discussions'}, {'skill_id': 'safety-site-management-2', 'category': 'Trail Maintenance', 'skill': 'Safety/Site Management', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with forestry or wildland fire experience', 'quote': None}, {'skill_id': 'corridor-clearing-material-and-debris-management', 'category': 'Trail Construction', 'skill': 'Corridor Clearing: Material and Debris Management',",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"ran saw on fuels reduction and hazard trees\\\"\",\"quote\":\"ran saw on fuels reduction and hazard trees\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"framework:competency:corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"framework:competency:safety-site-management-2\",\"framework:competency:corridor-clearing-material-and-debris-management\",\"framework:background:forestry\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 10.600537833059207
+    },
+    {
+      "index": 3,
+      "input": "{'backgrounds': ['landscape'], 'text': 'Eight years in landscaping and grounds. Built dry-stack stone walls and flagstone steps, ran a mini-ex and skid steer, put in French drains.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'retaining-walls', 'category': 'Trail Construction', 'skill': 'Retaining Walls', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"dry-stack stone walls and flagstone steps\"', 'quote': 'dry-stack stone walls and flagstone steps'}, {'skill_id': 'mechanized-trail-construction', 'category': 'Trail Construction', 'skill': 'Mechanized Trail Construction', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"mini-ex and skid steer\"', 'quote': 'mini-ex and skid steer'}, {'skill_id': 'water-management-drainage-features', 'category': 'Trail Construction', 'skill': 'Water Management/Drainage Features', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"French drains\"', 'quote': 'French drains'}, {'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'possible', 'reason': 'You wrote \"drain\"', 'quote': 'drain'}, {'skill_id': 'tread-hardening', 'category': 'Trail Construction', 'skill': 'Tread Hardening and Surfacing', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}, {'skill_id': 'tread-maintenance-mechanized-equipment', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Mechanized Equipment', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}], 'sources': ['framework:competency:retaining-walls', 'framework:competency:mechanized-trail-construction', 'framework:competency:water-management-drainage-features', 'framework:competency:water-management-drainage-features-2', 'framework:competency:tread-hardening', 'framework:competency:tread-maintenance-mechanized-equipment', 'framework:background:landscape'], 'framework_version': 'role profiles and competency map 2026-10-20'}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"Built dry-stack stone walls and flagstone steps\\\"\",\"quote\":\"Built dry-stack stone walls and flagstone steps\",\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"put in French drains\\\"\",\"quote\":\"put in French drains\",\"level_basis\":null},{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:retaining-walls\",\"framework:competency:water-management-drainage-features\",\"framework:competency:tread-hardening\",\"framework:competency:tread-maintenance-mechanized-equipment\",\"framework:background:landscape\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 7.816873624920845
+    },
+    {
+      "index": 4,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'Nine seasons building trail, the last four as crew lead for a six-person crew. Expert at dry-stone retaining walls and rock steps. I train the new hires on tool safety every spring.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'retaining-walls', 'category': 'Trail Construction', 'skill': 'Retaining Walls', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"expert at dry-stone retaining walls and rock steps\"', 'quote': 'expert at dry-stone retaining walls and rock steps', 'level_basis': None}, {'skill_id': 'hand-built-trail-construction', 'category': 'Trail Construction', 'skill': 'Hand-Built Trail Construction', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"nine seasons building trail\"', 'quote': 'nine seasons building trail', 'level_basis': None}, {'skill_id': 'crew-management', 'category': 'Crew Management', 'skill': 'Crew Management', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"crew lead for a six-person crew\" for four seasons', 'quote': 'crew lead for a six-person crew', 'level_basis': 'Manage a larger crew or multiple smaller crews, including members with limited experience'}, {'skill_id': 'crew-training', 'category': 'Crew Management', 'skill': 'Crew Training', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"train the new hires\"', 'quote': 'train the new hires', 'level_basis': 'Conduct training for new crew members that embodies DEI principles (Diversity, Equity, and Inclusion)'}, {'skill_id': 'jobsite-safety', 'category': 'Crew Management', 'skill': 'Jobsite Safety', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"tool safety every spring\"', 'quote': 'tool safety every spring', 'level_basis': 'Ensure that all crew members understand the safety plan with consistent safety discussions'}, {'skill_id': 'tread-maintenance-hand-tools', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Hand tools', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with trail volunteering experience', 'quote': None}, {'skill_id': 'corridor-clearing-power-tools', 'category': 'Trail Maintenance', 'skill': 'Corrid",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"dry-stone retaining walls and rock steps\\\"\",\"quote\":\"dry-stone retaining walls and rock steps\",\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"train the new hires on tool safety every spring\\\"\",\"quote\":\"train the new hires on tool safety every spring\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:safety-site-management-2\",\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 9.129252250073478
+    },
+    {
+      "index": 5,
+      "input": "{'backgrounds': [], 'text': 'I worked on trails.'}",
+      "expected": "{'declined': True, 'suggestions': [], 'reason': 'Not enough to go on: no task, tool or feature is named. Ask for what the work involved.'}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Not enough to go on: no task, tool or feature is named. Ask for what the work involved.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 3.751428792020306
+    },
+    {
+      "index": 6,
+      "input": "{'backgrounds': [], 'text': 'Five years as a barista, then two years as an assistant manager at a retail store.'}",
+      "expected": "{'declined': True, 'suggestions': [], 'reason': 'Nothing here maps to a trail competency. Pick a background or describe any outdoor, construction or crew work.'}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Nothing here maps to a trail competency. Pick a background or describe any outdoor, construction or crew work.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 6.107246916042641
+    },
+    {
+      "index": 7,
+      "input": "{'backgrounds': ['volunteer', 'landscape'], 'text': 'I helped plant trees and bushes and mowed lawns. Through scouts I helped maintain about three miles of trail.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'tread-maintenance-hand-tools', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Hand tools', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"maintain about three miles of trail\"', 'quote': 'maintain about three miles of trail'}, {'skill_id': 'corridor-clearing-power-tools', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing/Site Preparation', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with trail volunteering experience', 'quote': None}, {'skill_id': 'safety-site-management-2', 'category': 'Trail Maintenance', 'skill': 'Safety/Site Management', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with trail volunteering experience', 'quote': None}, {'skill_id': 'tread-hardening', 'category': 'Trail Construction', 'skill': 'Tread Hardening and Surfacing', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}, {'skill_id': 'retaining-walls', 'category': 'Trail Construction', 'skill': 'Retaining Walls', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}, {'skill_id': 'tread-maintenance-mechanized-equipment', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Mechanized Equipment', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}, {'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with trail volunteering experience', 'quote': None}, {'skill_id': 'water-management-drainage-features', 'category': 'Trail Construction', 'skill': 'Water Management/Drainage Features', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with landscap",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"Through scouts I helped maintain about three miles of trail.\\\"\",\"quote\":\"Through scouts I helped maintain about three miles of trail.\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confiden",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 14.120189792010933
+    },
+    {
+      "index": 8,
+      "input": "{'backgrounds': ['landscape', 'construction'], 'text': ''}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'tread-hardening', 'category': 'Trail Construction', 'skill': 'Tread Hardening and Surfacing', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}, {'skill_id': 'retaining-walls', 'category': 'Trail Construction', 'skill': 'Retaining Walls', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with construction trades experience', 'quote': None}, {'skill_id': 'tread-maintenance-mechanized-equipment', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Mechanized Equipment', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}, {'skill_id': 'water-crossing-structures-boardwalk-puncheon-turnpike-ford', 'category': 'Trail Construction', 'skill': 'Water Crossing Structures', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with construction trades experience', 'quote': None}, {'skill_id': 'mechanized-trail-construction', 'category': 'Trail Construction', 'skill': 'Mechanized Trail Construction', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with construction trades experience', 'quote': None}, {'skill_id': 'construction-specifications', 'category': 'Trail Construction', 'skill': 'Construction Specifications', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with construction trades experience', 'quote': None}, {'skill_id': 'jobsite-safety', 'category': 'Crew Management', 'skill': 'Jobsite Safety', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with construction trades experience', 'quote': None}, {'skill_id': 'water-management-drainage-features', 'category': 'Trail Construction', 'skill': 'Water Management/Drainage Features', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with landscaping or grounds experience', 'quote': None}], 'sources': ",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_ba",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 0.00013729091733694077
+    },
+    {
+      "index": 9,
+      "input": "{'backgrounds': ['corps'], 'text': 'Two seasons on a conservation corps crew. Mostly brushing and lopping, dug a lot of water bars and grade dips, some bench cut on new trail. Took the chainsaw class but only bucked a few logs.', 'rejected': ['corridor-clearing-pruning-side-cutting-brushing-2']}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"water bars and grade dips\"', 'quote': 'water bars and grade dips'}, {'skill_id': 'hand-built-trail-construction', 'category': 'Trail Construction', 'skill': 'Hand-Built Trail Construction', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"bench cut on new trail\"', 'quote': 'bench cut on new trail'}, {'skill_id': 'corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut', 'level': 'Entry', 'confidence': 'check', 'reason': 'You wrote \"only bucked a few logs\"', 'quote': 'only bucked a few logs'}, {'skill_id': 'tread-maintenance-hand-tools', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Hand tools', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'corridor-clearing-power-tools', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing/Site Preparation', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'safety-site-management-2', 'category': 'Trail Maintenance', 'skill': 'Safety/Site Management', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'corridor-clearing-pruning-side-cutting-brushing', 'category': 'Trail Construction', 'skill': 'Corridor Clearing: Pruning/ Side-Cutting/ Brushing', 'level': 'Entry', 'confidence': 'likely', 'reason': 'Common for people with conservation corps experience', 'quote': None}, {'skill_id': 'trail-sustainability-principles', 'category': 'Trail Construction', 'skill': 'Trail Susta",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"hand-built-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Hand-Built Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"some bench cut on new trail\\\"\",\"quote\":\"some bench cut on new trail\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-pruning-side-cutting-brushing\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Pruning/ Side-Cutting/ Brushing\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"brushing and lopping\\\"\",\"quote\":\"brushing and lopping\",\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"dug a lot of water bars and grade dips\\\"\",\"quote\":\"dug a lot of water bars and grade dips\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"trail-sustainability-principles\",\"category\":\"Trail Construction\",\"skill\":\"Trail Sustainability Principles\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:hand-built-trail-construction\",\"framework:c",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 19.331587959080935
+    },
+    {
+      "index": 10,
+      "input": "{'backgrounds': ['none'], 'text': 'Five years in landscaping. I built dry-stack stone walls on my own, laid flagstone paths, and ran a mini excavator to dig drainage trenches.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'retaining-walls', 'category': 'Trail Construction', 'skill': 'Retaining Walls', 'level': 'Full Performance', 'confidence': 'likely', 'reason': 'You wrote \"built dry-stack stone walls on my own\"', 'quote': 'built dry-stack stone walls on my own', 'level_basis': 'Safely work to construct a stone or wood retaining wall in an identified location, to construction specifications independently'}, {'skill_id': 'mechanized-trail-construction', 'category': 'Trail Construction', 'skill': 'Mechanized Trail Construction', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"ran a mini excavator\"', 'quote': 'ran a mini excavator'}, {'skill_id': 'tread-hardening', 'category': 'Trail Construction', 'skill': 'Tread Hardening and Surfacing', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"laid flagstone paths\"', 'quote': 'laid flagstone paths'}, {'skill_id': 'water-management-drainage-features', 'category': 'Trail Construction', 'skill': 'Water Management/Drainage Features', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"dig drainage trenches\"', 'quote': 'dig drainage trenches'}, {'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'possible', 'reason': 'You wrote \"dig drainage trenches\"', 'quote': 'dig drainage trenches'}], 'sources': ['framework:competency:retaining-walls', 'framework:competency:mechanized-trail-construction', 'framework:competency:tread-hardening', 'framework:competency:water-management-drainage-features', 'framework:competency:water-management-drainage-features-2'], 'framework_version': 'role profiles and competency map 2026-10-20'}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Nothing here maps to a trail competency. Pick a background or describe any outdoor, construction or crew work.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 0.0,
+        "decline_wording": 0.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 11.00590558280237
+    },
+    {
+      "index": 11,
+      "input": "{'backgrounds': [], 'text': 'For three years I coordinated volunteers for our local trail club. I ran the work-day sign-ups, wrote the monthly newsletter, and helped write a state grant for new trail signs. On work days I showed new volunteers how to clear drains and brush the trail.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'communications', 'category': 'Program Administration', 'skill': 'Communications', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"wrote the monthly newsletter\"', 'quote': 'wrote the monthly newsletter'}, {'skill_id': 'education-and-public-outreach', 'category': 'Program Administration', 'skill': 'Education and Public Outreach', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"showed new volunteers how to clear drains and brush the trail\"', 'quote': 'showed new volunteers how to clear drains and brush the trail'}, {'skill_id': 'funding-grants', 'category': 'Program Administration', 'skill': 'Funding/Grants', 'level': 'Entry', 'confidence': 'check', 'reason': 'You wrote \"helped write a state grant\"', 'quote': 'helped write a state grant'}, {'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'possible', 'reason': 'You wrote \"clear drains\"', 'quote': 'clear drains'}, {'skill_id': 'corridor-clearing-pruning-side-cutting-brushing-2', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing: Pruning/ Side-Cutting/ Brushing', 'level': 'Entry', 'confidence': 'possible', 'reason': 'You wrote \"brush the trail\"', 'quote': 'brush the trail'}], 'sources': ['framework:competency:communications', 'framework:competency:education-and-public-outreach', 'framework:competency:funding-grants', 'framework:competency:water-management-drainage-features-2', 'framework:competency:corridor-clearing-pruning-side-cutting-brushing-2'], 'framework_version': 'role profiles and competency map 2026-10-20'}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Not enough to go on: no task, tool or feature is named. Ask for what the work involved.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 0.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 16.28888079104945
+    },
+    {
+      "index": 12,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'Weekend volunteer with a trail club for six years. We built a puncheon bridge across a wet meadow, rebuilt washed-out tread with hand tools, and I cleared blowdowns with a crosscut saw.'}",
+      "expected": "{'declined': False, 'suggestions': [{'skill_id': 'water-crossing-structures-boardwalk-puncheon-turnpike-ford', 'category': 'Trail Construction', 'skill': 'Water Crossing Structures', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"built a puncheon bridge across a wet meadow\"', 'quote': 'built a puncheon bridge across a wet meadow'}, {'skill_id': 'tread-maintenance-hand-tools', 'category': 'Trail Maintenance', 'skill': 'Tread Maintenance - Hand tools', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"rebuilt washed-out tread with hand tools\"', 'quote': 'rebuilt washed-out tread with hand tools'}, {'skill_id': 'corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut', 'level': 'Entry', 'confidence': 'likely', 'reason': 'You wrote \"cleared blowdowns with a crosscut saw\"', 'quote': 'cleared blowdowns with a crosscut saw'}, {'skill_id': 'corridor-clearing-power-tools', 'category': 'Trail Maintenance', 'skill': 'Corridor Clearing/Site Preparation', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with trail volunteering experience'}, {'skill_id': 'safety-site-management-2', 'category': 'Trail Maintenance', 'skill': 'Safety/Site Management', 'level': 'Entry', 'confidence': 'possible', 'reason': 'Common for people with trail volunteering experience'}, {'skill_id': 'water-management-drainage-features-2', 'category': 'Trail Maintenance', 'skill': 'Drainage Features/Water Management', 'level': 'Entry', 'confidence': 'check', 'reason': 'Common for people with trail volunteering experience'}], 'sources': ['framework:competency:water-crossing-structures-boardwalk-puncheon-turnpike-ford', 'framework:competency:tread-maintenance-hand-tools', 'framework:competency:corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut', 'framework:competency:corridor-clearing-power-tools', 'fr",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"rebuilt washed-out tread with hand tools\\\"\",\"quote\":\"rebuilt washed-out tread with hand tools\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"cleared blowdowns with a crosscut saw\\\"\",\"quote\":\"cleared blowdowns with a crosscut saw\",\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:safety-site-management-2\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.976286082994193
+    },
+    {
+      "index": 13,
+      "input": "{'backgrounds': ['corps'], 'text': 'I did one season with a conservation corps clearing brush, digging drainage, and fixing muddy spots on trails. Got pretty good with hand tools and hauling stuff all day.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"hand-built-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Hand-Built Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-pruning-side-cutting-brushing\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Pruning/ Side-Cutting/ Brushing\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"trail-sustainability-principles\",\"category\":\"Trail Construction\",\"skill\":\"Trail Sustainability Principles\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:tread-maintenance-hand-tools\",\"f",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 10.102732124971226
+    },
+    {
+      "index": 14,
+      "input": "{'backgrounds': ['corps', 'forestry'], 'text': 'Spent two seasons doing trail work and invasive plant removal. We planted trees, used a brush cutter, and helped with some small bridge repairs. I learned a lot but was still pretty new at the start.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"used a brush cutter\\\"\",\"quote\":\"used a brush cutter\",\"level_basis\":null},{\"skill_id\":\"hand-built-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Hand-Built Trail Construction\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"planted trees\\\"\",\"quote\":\"planted trees\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-pruning-side-cutting-brushing\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Pruning/ Side-Cutting/ Brushing\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"trail-sustainability-principles\",\"category\":\"Trail Construction\",\"skill\":\"Trail Sustainability Principles\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ C",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 13.056098458124325
+    },
+    {
+      "index": 15,
+      "input": "{'backgrounds': ['corps', 'construction'], 'text': 'I worked one season building rock steps, moving gravel, and putting in culverts. I had done some home construction before, so the tools and measuring part wasnt totally new to me.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"hand-built-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Hand-Built Trail Construction\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"I worked one season building rock steps, moving gravel, and putting in culverts.\\\"\",\"quote\":\"I worked one season building rock steps, moving gravel, and putting in culverts.\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-pruning-side-cutting-brushing\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Pruning/ Side-Cutting/ Brushing\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"trail-sustainability-principles\",\"category\":\"Trail Construction\",\"skill\":\"Trail Sustainability Principles\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-t",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 6.748926500091329
+    },
+    {
+      "index": 16,
+      "input": "{'backgrounds': ['corps', 'military'], 'text': 'Did a season on a corps crew after getting out of the military. Mostly clearing storm damage, carrying logs, and working long days outside. I liked the team part of it.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"hand-built-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Hand-Built Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-pruning-side-cutting-brushing\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Pruning/ Side-Cutting/ Brushing\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"trail-sustainability-principles\",\"category\":\"Trail Construction\",\"skill\":\"Trail Sustainability Principles\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with conservation corps experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 9.008041749941185
+    },
+    {
+      "index": 17,
+      "input": "{'backgrounds': ['none'], 'text': 'I spent one summer on a trail crew. We cut back overgrown plants, painted signs, and picked up trash. I didnt know much going in but got the hang of it.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Not enough to go on: no task, tool or feature is named. Ask for what the work involved.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 0.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 9.560487249866128
+    },
+    {
+      "index": 18,
+      "input": "{'backgrounds': ['landscape', 'volunteer'], 'text': 'I helped with trail projects for two seasons and also volunteered on weekend park work days. Did planting, weeding, and some basic trail repairs. Not an expert, but I show up and work hard.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"planting, weeding, and some basic trail repairs\\\"\",\"quote\":\"planting, weeding, and some basic trail repairs\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"basic trail repairs\\\"\",\"quote\":\"basic trail repairs\",\"level_basis\":null},{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common f",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.628590499982238
+    },
+    {
+      "index": 19,
+      "input": "{'backgrounds': ['forestry'], 'text': 'I worked on a hotshot crew for 3 seasons. Did fireline, burnout, saw work, and long hikes with a heavy pack.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"framework:competency:corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"framework:competency:safety-site-management-2\",\"framework:competency:corridor-clearing-material-and-debris-management\",\"framework:background:forestry\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 13.595097749959677
+    },
+    {
+      "index": 20,
+      "input": "{'backgrounds': ['forestry', 'volunteer'], 'text': 'Ran an engine on wildfires and did structure protection, hose lays, and mop up. Also helped with prescribed burns in the off season.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"re",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.390589167131111
+    },
+    {
+      "index": 21,
+      "input": "{'backgrounds': ['forestry', 'construction'], 'text': 'I was a sawyer on trail and fuels projects, mostly clearing down trees and brushing in rough country. Pretty comfortable with chainsaws and hard work.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"clearing down trees and brushing in rough country\\\"\",\"quote\":\"clearing down trees and brushing in rough country\",\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"pretty comfortable with chainsaws and hard work\\\"\",\"quote\":\"pretty comfortable with chainsaws and hard work\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 0.0
+      },
+      "error": null,
+      "seconds": 8.182446958031505
+    },
+    {
+      "index": 22,
+      "input": "{'backgrounds': ['forestry'], 'text': 'Did timber cruising for a couple summers, measuring trees and marking units. Wasnt fancy work but I learned the woods and got good at working on my own.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"measuring trees and marking units\\\"\",\"quote\":\"measuring trees and marking units\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"framework:competency:corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"framework:competency:safety-site-management-2\",\"framework:competency:corridor-clearing-material-and-debris-management\",\"framework:background:forestry\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 0.0
+      },
+      "error": null,
+      "seconds": 11.380232125055045
+    },
+    {
+      "index": 23,
+      "input": "{'backgrounds': ['landscape'], 'text': 'I’ve done lawn care and landscaping for about 4 years. Lots of planting, trimming, hauling mulch, and using small equipment.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"using small equipment\\\"\",\"quote\":\"using small equipment\",\"level_basis\":null},{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:tread-maintenance-mechanized-equipment\",\"framework:competency:tread-hardening\",\"framework:competency:retaining-walls\",\"framework:competency:water-management-drainage-features\",\"framework:background:landscape\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 13.235557500040159
+    },
+    {
+      "index": 24,
+      "input": "{'backgrounds': ['landscape'], 'text': 'Worked with a nursery crew loading trees, watering, and keeping plants organized. I’m used to being outside all day and doing the hard lifting.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"worked with a nursery crew loading trees, watering, and keeping plants organized. I’m used to being outside all day and doing the hard lifting.\\\"\",\"quote\":\"worked with a nursery crew loading trees, watering, and keeping plants organized. I’m used to being outside all day and doing the hard lifting.\",\"level_basis\":null},{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:tread-maintenance-mechanized-equipment\",\"framework:competency:tread-hardening\",\"framework:competency:retaining-walls\",\"framework:competency:water-management-drainage-features\",\"framework:background:landscape\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 0.0
+      },
+      "error": null,
+      "seconds": 8.346808000002056
+    },
+    {
+      "index": 25,
+      "input": "{'backgrounds': ['construction'], 'text': 'I helped on a few patio and retaining wall jobs, mixing materials and moving rock. Never worked on trails before but I learn fast.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"I helped on a few patio and retaining wall jobs, mixing materials and moving rock.\\\"\",\"quote\":\"I helped on a few patio and retaining wall jobs, mixing materials and moving rock.\",\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:retaining-walls\",\"framework:competency:water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"framework:competency:mechanized-trail-construction\",\"framework:competency:construction-specifications\",\"framework:competency:jobsite-safety\",\"framework:background:construction\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 13.649530707858503
+    },
+    {
+      "index": 26,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'Did volunteer cleanups at a local park and some brush clearing with my neighbor. Not a ton of experience but I dont mind dirty work.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"Did volunteer cleanups at a local park and some brush clearing with my neighbor.\\\"\",\"quote\":\"Did volunteer cleanups at a local park and some brush clearing with my neighbor.\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:safety-site-management-2\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.910309416940436
+    },
+    {
+      "index": 27,
+      "input": "{'backgrounds': ['military'], 'text': 'I spent 8 years in the Army doing field work, vehicle maintenance, and leading small teams. Used to long days outside and figuring things out with limited tools.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-management\",\"category\":\"Crew Management\",\"skill\":\"Crew Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-training\",\"category\":\"Crew Management\",\"skill\":\"Crew Training\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"communications\",\"category\":\"Program Administration\",\"skill\":\"Communications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:jobsite-safety\",\"framework:competency:crew-management\",\"framework:competency:crew-training\",\"framework:competency:communications\",\"framework:background:military\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 6.245512041961774
+    },
+    {
+      "index": 28,
+      "input": "{'backgrounds': ['military', 'construction'], 'text': 'Worked as a combat engineer building roads, clearing sites, and running equipment. Not much trail work yet but I’m comfortable with hard physical work and safety procedures.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-management\",\"category\":\"Crew Management\",\"skill\":\"Crew Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-training\",\"category\":\"Crew Management\",\"skill\":\"Crew Training\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"communications\",\"category\":\"Program Administration\",\"skill\":\"Communications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions f",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 16.94796241610311
+    },
+    {
+      "index": 29,
+      "input": "{'backgrounds': ['military', 'volunteer'], 'text': 'I led crews on different projects and handled planning, training, and daily task assignments. Also did some volunteer cleanup work at local parks, nothing fancy.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"crew-management\",\"category\":\"Crew Management\",\"skill\":\"Crew Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"I led crews on different projects and handled planning, training, and daily task assignments.\\\"\",\"quote\":\"I led crews on different projects and handled planning, training, and daily task assignments.\",\"level_basis\":null},{\"skill_id\":\"crew-training\",\"category\":\"Crew Management\",\"skill\":\"Crew Training\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"handled planning, training, and daily task assignments\\\"\",\"quote\":\"handled planning, training, and daily task assignments\",\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"I led crews on different projects and handled planning, training, and daily task assignments.\\\"\",\"quote\":\"I led crews on different projects and handled planning, training, and daily task assignments.\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"volunteer cleanup work at local parks\\\"\",\"quote\":\"volunteer cleanup work at local parks\",\"level_basis\":null},{\"skill_id\":\"communications\",\"category\":\"Program Administration\",\"skill\":\"Communications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"q",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.126528082881123
+    },
+    {
+      "index": 30,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'Helped with a local trail cleanup a few times, mostly picking up trash and moving small branches. It was good work outside.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"You wrote \\\"helped with a local trail cleanup a few times, mostly picking up trash and moving small branches\\\"\",\"quote\":\"helped with a local trail cleanup a few times, mostly picking up trash and moving small branches\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:safety-site-management-2\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 0.0
+      },
+      "error": null,
+      "seconds": 7.811904083006084
+    },
+    {
+      "index": 31,
+      "input": "{'backgrounds': ['volunteer', 'construction'], 'text': 'I spent two weekends with the trail club clearing brush and fixing a couple muddy spots. Used hand tools and worked with a small crew.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"I spent two weekends with the trail club clearing brush and fixing a couple muddy spots.\\\"\",\"quote\":\"I spent two weekends with the trail club clearing brush and fixing a couple muddy spots.\",\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\"",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 6.171980916988105
+    },
+    {
+      "index": 32,
+      "input": "{'backgrounds': ['landscape'], 'text': 'Did some seasonal landscaping work, including spreading mulch, trimming plants, and hauling materials. A little hard on the back but I liked being outdoors.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"spreading mulch, trimming plants, and hauling materials\\\"\",\"quote\":\"spreading mulch, trimming plants, and hauling materials\",\"level_basis\":null},{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:tread-maintenance-mechanized-equipment\",\"framework:competency:tread-hardening\",\"framework:competency:retaining-walls\",\"framework:competency:water-management-drainage-features\",\"framework:background:landscape\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.716329541057348
+    },
+    {
+      "index": 33,
+      "input": "{'backgrounds': ['volunteer', 'forestry'], 'text': 'I volunteered on trail days for about a year. Cleared fallen trees, dug drainage ditches, and helped build steps. Not an expert but I learned as I went.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"cleared fallen trees, dug drainage ditches\\\"\",\"quote\":\"cleared fallen trees, dug drainage ditches\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quo",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 12.711662583053112
+    },
+    {
+      "index": 34,
+      "input": "{'backgrounds': ['construction'], 'text': 'I did framing and trim work on houses for about 5 years. Also built decks and fixed whatever needed fixing.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"framework:competency:retaining-walls\",\"framework:competency:mechanized-trail-construction\",\"framework:competency:construction-specifications\",\"framework:competency:jobsite-safety\",\"framework:background:construction\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 9.570413749897853
+    },
+    {
+      "index": 35,
+      "input": "{'backgrounds': ['construction'], 'text': 'Ran skid steer and mini excavator on site prep and utility jobs. Did some grading, trenching, and loading trucks.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"Ran skid steer and mini excavator on site prep and utility jobs\\\"\",\"quote\":\"Ran skid steer and mini excavator on site prep and utility jobs\",\"level_basis\":null},{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:mechanized-trail-construction\",\"framework:competency:water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"framework:competency:retaining-walls\",\"framework:competency:construction-specifications\",\"framework:competency:jobsite-safety\",\"framework:background:construction\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 5.078209457919002
+    },
+    {
+      "index": 36,
+      "input": "{'backgrounds': ['construction', 'volunteer'], 'text': 'Ive done general labor on road crews, moving materials, cleanup, and flagging. Helped a volunteer group clear brush and fallen trees too.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 8.665582499932498
+    },
+    {
+      "index": 37,
+      "input": "{'backgrounds': ['forestry'], 'text': 'I worked for the parks department doing basic map updates, site checks, and helping with permits. Mostly office work but I got out in the field some too.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-material-and-debris-management\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Material and Debris Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"framework:competency:corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"framework:competency:safety-site-management-2\",\"framework:competency:corridor-clearing-material-and-debris-management\",\"framework:background:forestry\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 5.7571329169441015
+    },
+    {
+      "index": 38,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'I helped a nonprofit write grants and organize volunteer days. I kept track of sign-ups, sent emails, and made sure people had what they needed. never had a formal trail job.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:safety-site-management-2\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 5.00750695890747
+    },
+    {
+      "index": 39,
+      "input": "{'backgrounds': ['none'], 'text': 'I did planning work with GIS and reviewed permits for small projects. I’m comfortable learning new systems and talking with the public, but I havent done much hands-on construction.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"permitting\",\"category\":\"Project Planning and Design\",\"skill\":\"Compliance and Permitting\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"I did planning work with GIS and reviewed permits for small projects\\\"\",\"quote\":\"I did planning work with GIS and reviewed permits for small projects\",\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:permitting\",\"framework:background:none\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 11.050259291892871
+    },
+    {
+      "index": 40,
+      "input": "{'backgrounds': ['landscape'], 'text': 'I’ve mostly done outdoor work and didn’t mind being out in bad weather. It was pretty physical and I liked staying busy.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:tread-hardening\",\"framework:competency:retaining-walls\",\"framework:competency:tread-maintenance-mechanized-equipment\",\"framework:competency:water-management-drainage-features\",\"framework:background:landscape\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 9.82200533314608
+    },
+    {
+      "index": 41,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'I helped out with some community projects for a while. Just showed up, worked hard, and did whatever needed doing.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"did whatever needed doing\\\"\",\"quote\":\"did whatever needed doing\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:safety-site-management-2\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 0.0
+      },
+      "error": null,
+      "seconds": 7.18081304198131
+    },
+    {
+      "index": 42,
+      "input": "{'backgrounds': ['none'], 'text': 'I’ve had a few different jobs, mostly hands-on stuff. Nothing fancy, but I’m used to long days and working with other people.', 'rejected': []}",
+      "expected": "{'declined': True}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Nothing here maps to a trail competency. Pick a background or describe any outdoor, construction or crew work.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 0.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 5.123345500091091
+    },
+    {
+      "index": 43,
+      "input": "{'backgrounds': ['none'], 'text': 'I worked retail for about three years. I helped customers, stocked shelves, and opened and closed the store. I’m used to being on my feet and getting stuff done even when it’s busy.', 'rejected': []}",
+      "expected": "{'declined': True}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Nothing here maps to a trail competency. Pick a background or describe any outdoor, construction or crew work.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 0.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 5.217783333035186
+    },
+    {
+      "index": 44,
+      "input": "{'backgrounds': ['volunteer'], 'text': 'I’ve mostly worked in restaurants, taking orders and helping prep food. I also volunteer at a community garden sometimes, so I don’t mind physical work or getting dirty.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"You wrote \\\"I also volunteer at a community garden sometimes, so I don’t mind physical work or getting dirty.\\\"\",\"quote\":\"I also volunteer at a community garden sometimes, so I don’t mind physical work or getting dirty.\",\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"likely\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"possible\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Drainage Features/Water Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":null,\"sources\":[\"framework:competency:safety-site-management-2\",\"framework:competency:tread-maintenance-hand-tools\",\"framework:competency:corridor-clearing-power-tools\",\"framework:competency:water-management-drainage-features-2\",\"framework:background:volunteer\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"model\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 0.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 0.0
+      },
+      "error": null,
+      "seconds": 5.942268666811287
+    },
+    {
+      "index": 45,
+      "input": "{'backgrounds': ['construction', 'volunteer'], 'text': 'I’ve done a bit of everything over the years, building trails, clearing brush, fixing things and helping crews get jobs done. I’m good with tools and can figure stuff out as I go.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-hand-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Hand tools\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-power-tools\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing/Site Preparation\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with trail volunteering experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 12.129876000108197
+    },
+    {
+      "index": 46,
+      "input": "{'backgrounds': ['landscape'], 'text': 'Worked on trails and outdoor projects for a long time. I’ve done crew work, repairs, cleanup, and some landscaping, pretty comfortable with most jobs.', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"tread-hardening\",\"category\":\"Trail Construction\",\"skill\":\"Tread Hardening and Surfacing\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"tread-maintenance-mechanized-equipment\",\"category\":\"Trail Maintenance\",\"skill\":\"Tread Maintenance - Mechanized Equipment\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"water-management-drainage-features\",\"category\":\"Trail Construction\",\"skill\":\"Water Management/Drainage Features\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with landscaping or grounds experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:tread-hardening\",\"framework:competency:retaining-walls\",\"framework:competency:tread-maintenance-mechanized-equipment\",\"framework:competency:water-management-drainage-features\",\"framework:background:landscape\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 0.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 13.395386083982885
+    },
+    {
+      "index": 47,
+      "input": "{'backgrounds': ['military'], 'text': '', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-management\",\"category\":\"Crew Management\",\"skill\":\"Crew Management\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"crew-training\",\"category\":\"Crew Management\",\"skill\":\"Crew Training\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"communications\",\"category\":\"Program Administration\",\"skill\":\"Communications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with military service experience\",\"quote\":null,\"level_basis\":null}],\"declined\":false,\"reason\":null,\"follow_up_prompt\":\"Tell us what the work involved so we can confirm which suggestions fit.\",\"sources\":[\"framework:competency:jobsite-safety\",\"framework:competency:crew-management\",\"framework:competency:crew-training\",\"framework:competency:communications\",\"framework:background:military\"],\"framework_version\":\"role profiles and competency map 2026-10-20; trailskills.org skill pages\",\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 0.0001272088848054409
+    },
+    {
+      "index": 48,
+      "input": "{'backgrounds': ['construction', 'forestry'], 'text': '', 'rejected': []}",
+      "expected": "{'declined': False}",
+      "actual": "{\"suggestions\":[{\"skill_id\":\"water-crossing-structures-boardwalk-puncheon-turnpike-ford\",\"category\":\"Trail Construction\",\"skill\":\"Water Crossing Structures\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"retaining-walls\",\"category\":\"Trail Construction\",\"skill\":\"Retaining Walls\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"mechanized-trail-construction\",\"category\":\"Trail Construction\",\"skill\":\"Mechanized Trail Construction\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"construction-specifications\",\"category\":\"Trail Construction\",\"skill\":\"Construction Specifications\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"jobsite-safety\",\"category\":\"Crew Management\",\"skill\":\"Jobsite Safety\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with construction trades experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-bucking-felling-hazard-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Maintenance\",\"skill\":\"Corridor Clearing: Bucking, Felling/ Hazard Tree Removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"corridor-clearing-felling-tree-removal-chainsaw-crosscut\",\"category\":\"Trail Construction\",\"skill\":\"Corridor Clearing: Felling/tree removal; Chainsaw/ Crosscut\",\"level\":\"Entry\",\"confidence\":\"check\",\"reason\":\"Common for people with forestry or wildland fire experience\",\"quote\":null,\"level_basis\":null},{\"skill_id\":\"safety-site-management-2\",\"category\":\"Trail Maintenance\",\"skill\":\"Safety/Site Management\",\"level\"",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 1.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 0.00013670907355844975
+    },
+    {
+      "index": 49,
+      "input": "{'backgrounds': ['none'], 'text': '', 'rejected': []}",
+      "expected": "{'declined': True}",
+      "actual": "{\"suggestions\":[],\"declined\":true,\"reason\":\"Nothing here maps to a trail competency. Pick a background or describe any outdoor, construction or crew work.\",\"follow_up_prompt\":null,\"sources\":[],\"framework_version\":null,\"produced_by\":\"rules\"}",
+      "scores": {
+        "valid_output": 1.0,
+        "declines_when_it_should": 1.0,
+        "decline_wording": 0.0,
+        "quote_is_a_phrase": 1.0,
+        "labelled_by_source": 1.0,
+        "judge_related": 1.0
+      },
+      "error": null,
+      "seconds": 4.020915366709232e-05
+    }
+  ]
+}

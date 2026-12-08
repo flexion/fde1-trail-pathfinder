@@ -149,7 +149,7 @@ request on the gateway). Spec: `use_case/specs/procedural-memory.md`.*
 ## Week 8 — the open model
 
 *Step 1 only: the prompted open model, before any training. Measured 2026-12-07/08 with
-`use_case/evals/prompted_open.py`, one run per model (two for `qwen3:4b`), same 50 cases, same scorers and same
+`use_case/evals/prompted_open.py`, one run per model (two for `qwen3:4b`, and two temperature-0.2 runs of `qwen3:1.7b`), same 50 cases, same scorers and same
 `endpoint` as `baseline.json` (fingerprint `f93aa41342d910bb`, so `harness.compare()` reports every run as
 comparable). Result files: `use_case/evals/week8-prompted-<model>.json`. The closed-model baseline
 (`baseline.json`, 2026-11-10) was not re-run and not touched.*
@@ -167,11 +167,13 @@ Thinking was left on, each model's default.
 | `qwen3:0.6b` | 0.96 [0.90, 1.00] | 7 / 24 / 19 | 1.00 (7) | 0.24 | 0.92 | 0.90 | 1.00 | 5.6 s, 10.1 s |
 | `LFM2.5-350M` (Q8_0) | 0.98 [0.94, 1.00] | 7 / 25 / 18 | 1.00 (7) | 0.24 | 0.92 | 0.90 | 1.00 | 1.5 s, 2.7 s |
 | **`qwen3:1.7b`** | 0.92 [0.84, 0.98] | **22** / 10 / 18 | 0.86 (22) | **0.76** | 0.92 | 0.90 | 0.84 | 10.4 s, 17.7 s |
+| `qwen3:1.7b`, temperature 0.2, run 1 | 0.88 [0.78, 0.96] | 21 / 11 / 18 | 0.76 (21) | 0.72 | 0.94 | 0.92 | 0.80 | 8.6 s, 16.3 s |
+| `qwen3:1.7b`, temperature 0.2, run 2 | 0.88 [0.78, 0.96] | 19 / 13 / 18 | 0.79 (19) | 0.74 | 0.94 | 0.92 | 0.86 | 7.8 s, 14.8 s |
 | `llama3.2:3b` | 0.94 [0.86, 1.00] | 12 / 20 / 18 | 0.75 (12) | 0.38 | 0.90 | 0.92 | 0.96 | 7.4 s, 16.6 s |
 | `qwen3:4b`, run 1 | 0.94 [0.86, 1.00] | **0** / 31 / 19 | none answered | 0.10 | 0.96 | 0.92 | 1.00 | 54.1 s, 60.1 s: the 60 s timeout |
 | `qwen3:4b`, run 2 | 0.96 [0.90, 1.00] | **0** / 31 / 19 | none answered | 0.10 | 0.96 | 0.92 | 1.00 | 54.1 s, 60.1 s: the 60 s timeout |
 
-| | Closed baseline | Open, prompted: `qwen3:1.7b` (best so far) |
+| | Closed baseline | Open, prompted: `qwen3:1.7b` (selected, default temperature 0.6) |
 | --- | --- | --- |
 | Eval score, `judge_related` | 0.90 | 0.92 |
 | Cost per 1k requests | **not filled in** | $0 per token; hardware and power not measured |
@@ -199,7 +201,15 @@ Thinking was left on, each model's default.
    in the first run (`suggest.py:366` sets `timeout=60`; the log was a kept tail); the second run's log was not
    kept. A single short test call took 18 to 29 s and made a valid tool call, so the app's much longer
    prompt with thinking on is the likely cause, not confirmed. Its quality is **unmeasured**, not 0.94 or 0.96.
-5. **The model-answered column is not like for like.** Each model answers a different set of cases, so 0.75
+5. **Temperature 0.2 did not help `qwen3:1.7b`.** Two runs on a variant of the model that differs only in
+   `PARAMETER temperature 0.2` (Ollama default is 0.6; `top_k`, `top_p` and repeat penalty unchanged): headline 0.88
+   both times against 0.92 (intervals overlap fully), and `judge_related` on the model's own answers 0.76 and 0.79
+   against 0.86. It is not clearly worse, since each run answers a different set of cases, and the two 0.2 runs
+   differ from each other by 2 answered cases and 0.03 on that score. It is not more repeatable either: the two
+   0.2 runs gave identical output on 22 of 50 cases and the same answering path on 42 of 50, no closer than 0.6
+   was to 0.2 (22 identical). Latency fell by about 20% (mean 7.8 to 8.6 s against 10.4 s). The cause of the
+   remaining variation was not investigated. The default 0.6 stays.
+6. **The model-answered column is not like for like.** Each model answers a different set of cases, so 0.75
    against 0.86 against 0.84 is not a clean ranking, and the 1.00 on 7 cases is too few to read.
 
 **Not run in full.** `gemma4:e4b` is installed locally, reports tools and thinking, and is 8.0B parameters on
@@ -218,7 +228,7 @@ model.
 
 | Week | Decision | What you rejected | Why | What would change your mind |
 | --- | --- | --- | --- | --- |
-| 8 | **Not decided yet: whether to fine-tune.** Step 1 says a prompted `qwen3:1.7b` is no worse than the closed model on the headline and on the cases it answers itself, within the noise at n=50, so the next question is what training would buy, not whether the open model can work. No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" below is not yet defined. | **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Reporting the headline alone**: it rewards the rules fallback. | The smallest model that passes is the one to ship, and `qwen3:1.7b` is the smallest tested that answers the cases itself. Local cost per request and the latency gap (about 2× the closed model at p95) are what a product owner weighs against it. | Fine-tune the small models if their failures are the format: train on message pairs with `why` dropped (check one formatted example first) and see whether `qwen3:0.6b` or `LFM2.5-350M` reach `qwen3:1.7b`'s 22 answered cases. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: cost per 1k requests on both sides, the closed model's p95 on the same day, and the Week 6 injection regression. |
+| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Step 1 shows it no worse than the closed model on the headline and on the cases it answers itself, within the noise at n=50. No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning**: not done; the README's own test says to skip training when the prompted gap is this small. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Local cost per request and the latency gap (about 2× the closed model at p95) are what a product owner weighs against it. | Another parameter (timeout, thinking on or off, the prompt) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` or the latency unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: cost per 1k requests on both sides, the closed model's p95 on the same day, and the Week 6 injection regression. With no fine-tune there is no adapter to describe, so the README's adapter-card item does not apply. |
 
 ---
 
