@@ -1,0 +1,24 @@
+{
+  "name": "ai1-lfm350m-v2-r2",
+  "base_model": "LiquidAI/LFM2.5-350M",
+  "base_licence": "LFM Open License v1.0 (lfm1.0). Commercial use is licensed only while the legal entity's annual revenue is under USD 10 million (section 5); above that it is not licensed. The adapter inherits this.",
+  "base_revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+  "rank": 2,
+  "alpha": 4,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "base_layers": 16,
+  "base_hidden": 1024,
+  "base_architecture": "Lfm2ForCausalLM",
+  "data_path": "use_case/finetune/train_v2.jsonl",
+  "data_rows": 304,
+  "data_sha256": "b23fc6f75fb83d73446efcb76c2a207f",
+  "data_notes": "Model-written AI-1 inputs (make_train.py; none within 0.5 character-4-gram Jaccard of an eval input), labelled by Claude Haiku 5.5 through suggest.find_skills and filtered by the app's own checks. Distilled from the closed model; no real user text. sha256 is the first 32 hex characters.",
+  "eval_harness": "use_case/evals/prompted_open.py: judge_related on the 50 Week 4 cases. Baseline is the prompted base on the same server (week8-prompted-lfm2.5-350m-hf.json), candidate is week8-finetuned-ai1-lfm350m-v2-r2.json. The headline rewards the keyword-rules fallback, so read it with: cases the model answered itself 6 -> 19 of 50.",
+  "eval_baseline": 0.98,
+  "eval_candidate": 0.9,
+  "trained_at": "2026-12-08",
+  "notes": "{\"method\": \"LoRA (PEFT), float32, loss on the answer only (prompt masked with -100)\", \"epochs\": 3.0, \"learning_rate\": 0.0002, \"batch\": \"2 x 4 accumulation\", \"seed\": 8, \"trainable_parameters\": 43008, \"train_seconds\": 488, \"device\": \"mps\", \"loss_first_last\": [1.0677, 0.4269], \"held_out\": {\"rows\": 21, \"parsed\": 21, \"ids_named\": 28, \"ids_real\": 21, \"label_ids\": 23, \"label_ids_found\": 5}}"
+}

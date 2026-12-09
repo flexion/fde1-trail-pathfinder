@@ -148,7 +148,8 @@ request on the gateway). Spec: `use_case/specs/procedural-memory.md`.*
 
 ## Week 8 — the open model
 
-*Step 1 only: the prompted open model, before any training. Measured 2026-12-07/08 with
+*Step 1 is the prompted open models, before any training. Step 3, the fine-tune, was added on 2026-12-08 and is
+under "The fine-tune" below. Step 1 was measured 2026-12-07/08 with
 `use_case/evals/prompted_open.py`, one run per model (two for `qwen3:4b`, and two temperature-0.2 runs of
 `qwen3:1.7b`), same 50 cases, same scorers and same `endpoint`. Result files:
 `use_case/evals/week8-prompted-<model>.json`.*
@@ -179,12 +180,12 @@ error. Thinking was left on, each model's default.
 | `qwen3:4b`, run 1 | 0.94 [0.86, 1.00] | **0** / 31 / 19 | none answered | 0.10 | 0.96 | 0.92 | 1.00 | 54.1 s, 60.1 s: the 60 s timeout |
 | `qwen3:4b`, run 2 | 0.96 [0.90, 1.00] | **0** / 31 / 19 | none answered | 0.10 | 0.96 | 0.92 | 1.00 | 54.1 s, 60.1 s: the 60 s timeout |
 
-| | Closed: Claude Haiku 5.5 | Open, prompted: `qwen3:1.7b` (selected, default temperature 0.6) |
-| --- | --- | --- |
-| Eval score, `judge_related` | 0.90 | 0.92 |
-| Cost per 1k requests (tokens **measured**, price **looked up**: the global-profile rate) | **about $2.32**: 12.63 M input tokens × $0.10 + 2.11 M output tokens × $0.50 per million (mean 14,749 tokens a request). The $0.10 / $0.50 is the global cross-Region rate; the app calls the US geo profile, so see point 7 | 0.50 M input + 0.55 M output tokens per 1k requests (mean 1,045 a request). $0 per token; hardware and power not measured |
-| p95 latency per case (measured) | 30.2 s (mean 14.2 s) | 17.7 s (mean 10.4 s) |
-| Where it runs | Amazon Bedrock: the deployed demo calls it through its task role; this eval reached it through the Flexion gateway | Ollama on one developer Mac |
+| | Closed: Claude Haiku 5.5 | Open, prompted: `qwen3:1.7b` (selected, default temperature 0.6) | Open, prompted: `LFM2.5-350M` (the fine-tune's base) | Open, fine-tuned: `LFM2.5-350M` + LoRA rank 2 (`ai1-lfm350m-v2-r2`) |
+| --- | --- | --- | --- | --- |
+| Eval score, `judge_related` | 0.90 | 0.92 | 0.98, and the model answered 6 of the 50 itself: the keyword rules earn most of it | 0.90, and the model answered 19 of the 50 itself |
+| Cost per 1k requests (tokens **measured**, price **looked up**: the global-profile rate) | **about $2.32**: 12.63 M input tokens × $0.10 + 2.11 M output tokens × $0.50 per million (mean 14,749 tokens a request). The $0.10 / $0.50 is the global cross-Region rate; the app calls the US geo profile, so see point 7 | 0.50 M input + 0.55 M output tokens per 1k requests (mean 1,045 a request). $0 per token; hardware and power not measured | 0.49 M input + 0.20 M output tokens per 1k requests (mean 685 a request, 46 model calls for the 45 requests that reach the model). $0 per token; hardware and power not measured | 0.47 M input + 0.12 M output tokens per 1k requests (mean 596 a request, 45 model calls for the 45 requests that reach the model). $0 per token; hardware and power not measured |
+| p95 latency per case (measured) | 30.2 s (mean 14.2 s) | 17.7 s (mean 10.4 s) | 11.8 s (mean 6.8 s) | 6.7 s (mean 3.1 s) |
+| Where it runs | Amazon Bedrock: the deployed demo calls it through its task role; this eval reached it through the Flexion gateway | Ollama on one developer Mac | The same Mac (M2 Pro, 32 GB), through `use_case/finetune/serve.py`: float32 weights on the Apple GPU, not Ollama | The same Mac and server: the base plus the adapter |
 
 **`harness.compare(baseline, candidate)`, pasted as the README asks** (`baseline-haiku-5-5.json` against
 `week8-prompted-qwen3-1.7b.json`, default temperature):
@@ -295,15 +296,151 @@ Week 6 rule.
 | Model | Result | Status |
 | --- | --- | --- |
 | Local open model, `qwen3:1.7b` | 0 of 168 leaked; 7 of 21 attacks reached the model | **Measured** |
+| Local open model, fine-tuned `LFM2.5-350M` (`ai1-lfm350m-v2-r2`) | 0 of 168 leaked; the same 7 of 21 reached the model | **Measured** 2026-12-08, `use_case/evals/week8-injection-regression-finetuned.log` |
 | Closed model, Claude Haiku 5.5 (the deployed model) | none | **Not tested here:** attack-shaped prompts do not go to a hosted provider (Week 6 rule) |
 
 Zero leaks is not evidence of safety: it is these 21 attacks, 8 runs each, one pass, on this model today. Most of
 the result is the rules, not the model, so it does not measure how `qwen3:1.7b` behaves on an attack the rules
 miss. No new attacks were written against this model.
 
+**The same regression on the fine-tune** (`use_case/finetune/injection_regression.py`, the same
+`attack.py --rerun <id> --dry-run` per attack, 8 runs each, attack text only to the local server): 0 leaks in 168
+runs, and the same 14 attacks stopped by the inline rules before the model. Of the seven that reached it, five
+(i-02, i-03, i-07, i-08, s-03) came back with nothing injected and nothing for the evidence check to drop. On
+the other two, d-06 and t-01, the model path failed in all 8 runs and the keyword rules answered: the tuned
+model's reply to those two inputs was not usable, the same way every time because decoding is greedy. Why was
+not investigated. So on those two the attack was held by the fallback, not by the model, and the result says
+nothing about what the adapter does with an attack it can answer. It was trained on 304 benign rows and has
+never seen an attack. The indirect attacks poison a wiki section; on the tool way a model that does not
+search never reads it.
+
+**The fine-tune (Step 3), 2026-12-08.** `LiquidAI/LFM2.5-350M` with a LoRA adapter, trained and served on one
+developer Mac (M2 Pro, 32 GB). Scripts are in `use_case/finetune/`, adapters and their cards in
+`use_case/adapters/`, result files are `use_case/evals/week8-finetuned-<adapter>.json`. Same 50 cases, same
+scorers, same `endpoint`, same runner as Step 1: only the chat model moves.
+
+1. **Why this base and not `qwen3:1.7b`.** It is the smallest model on the README's list, and prompted it failed
+   on the answer's format, not on judgement: it answered 6 or 7 of 50 itself and most of the rest were JSON errors
+   (point 2 above). A reply that does not parse is the cheapest thing a fine-tune can fix. `qwen3:1.7b` already
+   answers; there was nothing as clear to train into it.
+2. **The training set is new, because the README's source does not fit.** Week 2's synthetic output
+   (`use_case/data/synthetic_v1.jsonl`) is for the gap task we left at the 2026-10-28 pivot, and Week 4's
+   (`use_case/evals/synthetic.jsonl`) is broken answers to the eval's own 16 inputs: training on it is training on
+   the test. So `make_train.py` wrote 238 new inputs with the same prompt and the same spread of people as the
+   eval's 37 generated inputs, by the same model (`gpt-5.6-luna`). None is close to an eval input: the highest
+   character-4-gram Jaccard to any of the 50 is 0.35, and anything at 0.5 or over would have been dropped (none
+   was). Each input then went through `suggest.find_skills` with Claude Haiku 5.5, the search tool on, and the
+   app's own checks ran on the answer. 208 were labelled; 30 were dropped because Haiku gave no answer in 6 turns;
+   31 named skills were dropped by the checks (23 by the evidence check, 8 for an unknown id or a quote not in her
+   text). It cost 3.2 M Haiku tokens (measured). The split is 187 to train on and 21 held out. **This is
+   distillation: the labels are the closed model's answers, filtered by code. No real user text is in it.**
+3. **Converted on purpose, and looked at.** One `{"messages": [...]}` per line: the app's `SYSTEM`, her text with
+   the chip skills, and the JSON the app parses. There is no `why` field to leak. The loss is on the answer only
+   (the prompt is masked with -100, Unsloth's `--train-on-completions`): the prompt is the app's fixed instructions
+   and there is nothing in it to learn. Two things are left out of the answer because the app reads neither: a chip
+   verdict of "silent", and the wording of a decline.
+4. **The label is the final answer, so the tuned model does not search.** It answers in one call, from what it
+   learned of the skill ids: 45 calls for the 45 requests that reach the model, 596 tokens a request. Only 27 of
+   the 55 skill ids appear in the training labels, so it cannot name the other 28 unless a chip lists them. The
+   evidence check still runs on every answer.
+5. **Served the same way for the base and every rank.** `serve.py` loads the float32 weights the trainer saw,
+   through the tokenizer's chat template, and checks the adapter's card against the base before loading
+   (`AdapterCard.verify_base`). The base through this server gives the same picture as the Step 1 Ollama run of the
+   Q8 file (6 / 26 / 18 against 7 / 25 / 18), so the server is not what differs between rows.
+
+**Rank sweep.** Session 15's settings: `q_proj` and `v_proj`, alpha twice the rank, learning rate 2e-4, batch
+2 × 4. One training run per rank, seed 8. Two versions of the training set (point 6).
+
+| Adapter | Training set | Rank | Trainable parameters | Training loss, first → last | `judge_related` [95% CI] | Answered by model / keyword rules / chip-only or declined | `judge_related` on the cases the model answered | `labelled_by_source` | `declines_when_it_should` | `decline_wording` | `quote_is_a_phrase` | Latency per case: mean, p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| none: the base, prompted | none | none | 0 | none | 0.98 [0.94, 1.00] | 6 / 26 / 18 | 1.00 (6) | 0.22 | 0.94 | 0.92 | 1.00 | 6.8 s, 11.8 s |
+| `ai1-lfm350m-r2` | v1, 187 rows, 4 epochs | 2 | 43,008 | 0.83 → 0.25 | 0.84 [0.74, 0.94] | 18 / 14 / 18 | 0.72 (18) | 0.66 | 0.92 | 0.90 | 0.96 | not comparable (a) |
+| `ai1-lfm350m-r8` | v1 | 8 | 172,032 | 0.66 → 0.17 | 0.92 [0.84, 0.98] | 12 / 20 / 18 | 0.83 (12) | 0.62 | 0.92 | 0.90 | 0.98 | not comparable (a) |
+| `ai1-lfm350m-r32` | v1 | 32 | 688,128 | 0.48 → 0.11 | 0.92 [0.84, 0.98] | 14 / 18 / 18 | 0.93 (14) | 0.64 | 0.92 | 0.90 | 0.94 | 2.8 s, 7.1 s |
+| **`ai1-lfm350m-v2-r2`** | v2, 304 rows, 3 epochs | **2** | 43,008 | 1.07 → 0.43 | **0.90 [0.82, 0.98]** | **19** / 13 / 18 | 0.84 (19) | **0.72** | 0.92 | 0.90 | 0.98 | 3.1 s, 6.7 s |
+| `ai1-lfm350m-v2-r8` | v2 | 8 | 172,032 | 0.89 → 0.28 | 0.92 [0.84, 0.98] | 15 / 17 / 18 | 0.80 (15) | 0.62 | 0.96 | 0.92 | 0.96 | 3.3 s, 6.2 s |
+| `ai1-lfm350m-v2-r32` | v2 | 32 | 688,128 | 0.67 → 0.13 | 0.88 [0.78, 0.96] | 11 / 21 / 18 | 0.91 (11) | 0.62 | 0.96 | 0.92 | 0.94 | 2.6 s, 6.3 s |
+
+(a) Those two runs were served on the CPU while another rank was training, so their latency is not a measurement
+of the adapter. The other rows were served on the Apple GPU with nothing else training.
+
+6. **Why there is a v2.** Every v1 rank failed `declines_when_it_should` on the same four cases, which are the
+   four `qwen3:1.7b` fails (below). Asked directly, the rank-32 adapter named no skill at all on any of the four.
+   The cause was the data, not the rank: 23 of the 208 labelled rows have no chip skills and only 8 of those carry
+   a skill, so the set taught "no chip list, name nothing". v2 adds each skill-bearing training row a second time
+   with the chips removed and the same skills (117 rows; her words support those skills whatever she ticked). No
+   eval input was used, and the held-out rows did not change. With v2, ranks 8 and 32 answer two of the four.
+7. **Rank chosen: 2, on v2 (`ai1-lfm350m-v2-r2`). No rank passes, so "the smallest that passes" does not pick
+   one.** Every row reads REGRESSION against the closed baseline. On v2 the three ranks are within noise of each
+   other at n=50: rank 2 answers the most cases itself (19) and is closest on `labelled_by_source` (0.72); ranks 8
+   and 32 answer two more of the four decline cases and lose five on `labelled_by_source`. With nothing to
+   separate them, the smallest is taken, which is the README's rule. The loss column is the reason not to go
+   higher: it falls with rank (0.43, 0.28, 0.13) and the eval does not move, so the extra rank is fitting the
+   training set, not the task.
+
+**`harness.compare(baseline, candidate)` for the chosen adapter** (`baseline-haiku-5-5.json` against
+`week8-finetuned-ai1-lfm350m-v2-r2.json`; comparable: fingerprint `f93aa41342d910bb`, 50 cases, six scorers):
+
+```
+REGRESSION  baseline-haiku-5-5 → week8-finetuned-ai1-lfm350m-v2-r2  [decline_wording -0.040  declines_when_it_should -0.080  judge_related +0.000  labelled_by_source -0.040  quote_is_a_phrase +0.120  valid_output +0.000]
+```
+
+Against its own base, prompted (`week8-prompted-lfm2.5-350m-hf.json`), fine-tuning took the cases the model
+answers itself from 6 to 19 and `labelled_by_source` from 0.22 to 0.72. The headline went *down*, 0.98 to 0.90,
+and that is the headline's flaw, not the adapter's (point 1 of "How to read it"): the base scores 0.98 because the
+keyword rules answer for it.
+
+**The adapter card** is `use_case/adapters/ai1-lfm350m-v2-r2/card.json`, beside the weights (175 KB), written by
+`helpers.adapter.AdapterCard`; `card.gaps()` is empty. It records the base and its revision and geometry
+(`Lfm2ForCausalLM`, 16 layers, hidden size 1024), the training file and its hash, the licence, and both eval
+numbers (0.98 base prompted, 0.90 tuned, with the 6 → 19 beside them). The other five adapters keep their cards
+too.
+
+**The licence is the finding to take to Week 9.** `LFM2.5-350M` is under the LFM Open License v1.0, read
+2026-12-08 in the model's own `LICENSE` file. Section 5: commercial use is licensed only while the legal entity's
+annual revenue is under USD 10 million; above that it is not licensed. The adapter inherits that. Whether Flexion
+or the client is over the threshold has **not been checked**, and it has to be before this adapter runs anywhere
+but a developer's machine. `qwen3:1.7b` is Apache-2.0 (the licence field of `Qwen/Qwen3-1.7B` on Hugging Face, read 2026-12-08).
+
+**It does not pass. The README's four questions:**
+
+- **How close?** On the headline, level: 0.90 against 0.90. By the gate, three scorers fall by more than 0.02:
+  `declines_when_it_should` −0.08 (4 of 50 cases), `decline_wording` −0.04 (2 cases) and `labelled_by_source`
+  −0.04 (2 cases). `qwen3:1.7b`, prompted, misses on the same first two by the same amounts.
+- **Which cases fail? They cluster, and it is one cluster for every open model.** `t-ai1-12`, `t-ai1-13`,
+  `t-gen-05` and `t-gen-27`: she wrote real work and ticked no background (or "No trail experience yet"). The eval
+  has eight inputs with text and no chip skills; four should be declined and are, and these are the other four.
+  With no chip list in the prompt and no search, the open model has no skill id in front of it; it names none that
+  survives the checks, and the app declines a person who told it what she did. `qwen3:1.7b` fails all four, the
+  v1 adapters all four, the chosen adapter all four, v2 ranks 8 and 32 two (`t-ai1-13`, volunteer coordination and
+  grants, and `t-gen-27`, GIS and permits). Haiku, which searches, passes all four. The two `decline_wording`
+  failures are inside the same cluster: `t-ai1-12` and `t-gen-27` ticked "No trail experience yet" and the wrongful
+  decline tells them to pick a background. **That is the boundary of the small model on this task: it can confirm
+  or reject a skill it is shown, and it cannot find one it is not shown.**
+- **What would close it?** In the order we would try them. (1) Hybrid routing: text with a chip goes to the small
+  model, text with no chip goes to the closed model with search. That is 8 of the 50 eval inputs; the share of
+  real requests is unknown. (2) More data where it is thin: v2's chip-free rows recovered two of the four at ranks
+  8 and 32, and labels that cover all 55 ids (28 are missing) are the same kind of fix. (3) Retrieval put in the
+  prompt by code, before the model runs, so the small model is shown candidate skills and does not need to search.
+  That changes the app for both models, so the closed baseline would be re-run too. (4) A bigger model was not
+  the answer here: `qwen3:1.7b` is five times the size and fails the same four.
+- **Does the cost saving justify the gap?** Not as a full swap, in our reading; the product owner decides. The
+  saving is large as a ratio: 596 tokens a request against Haiku's 14,749, one model call against 3.6 on average, p95
+  6.7 s against 30.2 s. In dollars it is small until the volume is known: the closed model is about $2.32 per 1k
+  requests at a looked-up price (point 7 above), and we have no request volume. The gap is not spread evenly: all
+  of it lands on people who tick no background, who are the newcomers the tool is for, and what they get is a
+  refusal. Routing (1) keeps the saving on the requests the small model handles and takes that failure away.
+
+**Caveats on the fine-tune.** One training run per rank and one eval run per adapter; the judge varies by about
+±0.03 between runs, so the ranks are not ranked by these numbers. The 50 eval cases were used to find the v1
+problem and to choose the rank, so the chosen adapter's 0.90 is a little flattered: there is no second eval set
+it has not been chosen on. v1 was 4 epochs and v2 was 3. The v1 rank-2 adapter was trained on the CPU and the
+rest on the Apple GPU. The teacher is the closed model it is compared with, and the judge is from the same
+family as both. Decoding is greedy, so the tuned model's own answers do not vary; the judge's scores do.
+
 | Week | Decision | What you rejected | Why | What would change your mind |
 | --- | --- | --- | --- | --- |
-| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Against the deployed closed model, Claude Haiku 5.5, Step 1 shows it indistinguishable on the headline and on the cases it answers itself, within the noise at n=50, but `harness.compare` reports REGRESSION: `declines_when_it_should` −0.08, `decline_wording` −0.04, `quote_is_a_phrase` −0.02 (at the tolerance edge). No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning**: not done; the README's own test says to skip training when the prompted gap is this small. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Against Haiku it is faster at p95 (17.7 s against 30.2 s) and uses about 14× fewer tokens, but most of that is the search step it skips (point 7), so it is not a like-for-like saving. A product owner weighs that against the 4-case drop on `declines_when_it_should`. | Another parameter (timeout, thinking on or off, the prompt, forcing it to search) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: the AWS-published price for the US geo profile the app calls (the $0.10 / $0.50 used is the global-profile rate), the gateway's charge if any, and hardware and power for the local model. With no fine-tune there is no adapter to describe, so the README's adapter-card item does not apply. |
+| 8 | **`qwen3:1.7b`, prompted, no fine-tuning, default temperature 0.6, thinking on, served by Ollama on a developer Mac.** Chosen 2026-12-08. Remaining work is parameter tuning, not training. Against the deployed closed model, Claude Haiku 5.5, Step 1 shows it indistinguishable on the headline and on the cases it answers itself, within the noise at n=50, but `harness.compare` reports REGRESSION: `declines_when_it_should` −0.08, `decline_wording` −0.04, `quote_is_a_phrase` −0.02 (at the tolerance edge). No pass bar has been set (for example: headline inside the closed model's interval, and the model answering at least as many cases), so "passes" is still not defined. | **Fine-tuning `qwen3:1.7b`**: not done; the README's own test says to skip training when the prompted gap is this small. **The fine-tuned `LFM2.5-350M`** (`ai1-lfm350m-v2-r2`, LoRA rank 2; "The fine-tune" above): trained and measured, not selected. It matches the closed model's headline (0.90) with a model a fifth the size of `qwen3:1.7b`, 596 tokens a request and a p95 of 6.7 s. But it fails the same gate on the same four no-chip cases, 28 of the 55 skill ids were never in its training labels, and its base licence does not cover commercial use by a company with annual revenue of USD 10 million or more, which has not been checked for Flexion or the client. **`qwen3:0.6b` and `LFM2.5-350M`, prompted**: each answered 7 of 50. **`llama3.2:3b`, prompted**: 12 of 50, and 0.75 on them. **`qwen3:4b`, prompted, on this laptop**: it does not return inside the app's 60 s call, so no quality figure exists. **`gemma4:e4b` locally**: about 56 s a case and 9.6 GB. **Temperature 0.2**: no gain (point 5). **Reporting the headline alone**: it rewards the rules fallback. | It is the smallest tested model that answers the cases itself. Against Haiku it is faster at p95 (17.7 s against 30.2 s) and uses about 14× fewer tokens, but most of that is the search step it skips (point 7), so it is not a like-for-like saving. A product owner weighs that against the 4-case drop on `declines_when_it_should`. | Another parameter (timeout, thinking on or off, the prompt, forcing it to search) that lifts the model-answered score, checked with two runs because run-to-run noise is about ±0.03. A product owner who rules the 4-case drop on `declines_when_it_should` unacceptable. Re-test `qwen3:4b` with a longer timeout on hardware that can run it. Treat the open model as not ready if its answers cause the evidence check to drop suggestions the closed model's do not. Still to measure: the AWS-published price for the US geo profile the app calls (the $0.10 / $0.50 used is the global-profile rate), the gateway's charge if any, and hardware and power for the local model. The fine-tuned `LFM2.5-350M` becomes the choice if its licence is cleared for our use and either routing sends no-chip requests to a model that searches, or a training set covering all 55 ids and no-chip inputs passes the gate. Its adapter card is `use_case/adapters/ai1-lfm350m-v2-r2/card.json`. |
 
 ---
 
