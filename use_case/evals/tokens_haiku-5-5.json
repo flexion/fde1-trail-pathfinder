@@ -1,0 +1,417 @@
+{
+  "summary": {
+    "model": "openai/bedrock/us.anthropic.claude-haiku-5-5",
+    "n": 50,
+    "requests_that_called_the_model": 45,
+    "model_calls_total": 162,
+    "prompt_tokens_total": 631733,
+    "completion_tokens_total": 105704,
+    "tokens_per_request_mean": 14748.7,
+    "tokens_per_request_p95": 33558,
+    "prompt_tokens_per_request_mean": 12634.7,
+    "completion_tokens_per_request_mean": 2114.1,
+    "errors": 0
+  },
+  "requests": [
+    {
+      "id": "t-ai1-01",
+      "calls": 4,
+      "prompt": 17790,
+      "completion": 4129,
+      "seconds": 23.06,
+      "error": null
+    },
+    {
+      "id": "t-ai1-02",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-ai1-03",
+      "calls": 6,
+      "prompt": 35143,
+      "completion": 3879,
+      "seconds": 27.04,
+      "error": null
+    },
+    {
+      "id": "t-ai1-04",
+      "calls": 6,
+      "prompt": 22880,
+      "completion": 4854,
+      "seconds": 32.7,
+      "error": null
+    },
+    {
+      "id": "t-ai1-05",
+      "calls": 5,
+      "prompt": 23245,
+      "completion": 3549,
+      "seconds": 25.89,
+      "error": null
+    },
+    {
+      "id": "t-ai1-06",
+      "calls": 2,
+      "prompt": 2738,
+      "completion": 537,
+      "seconds": 4.58,
+      "error": null
+    },
+    {
+      "id": "t-ai1-07",
+      "calls": 4,
+      "prompt": 10286,
+      "completion": 1180,
+      "seconds": 11.78,
+      "error": null
+    },
+    {
+      "id": "t-ai1-08",
+      "calls": 3,
+      "prompt": 11097,
+      "completion": 2272,
+      "seconds": 15.7,
+      "error": null
+    },
+    {
+      "id": "t-ai1-09",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-ai1-11",
+      "calls": 3,
+      "prompt": 11230,
+      "completion": 2214,
+      "seconds": 12.29,
+      "error": null
+    },
+    {
+      "id": "t-ai1-12",
+      "calls": 4,
+      "prompt": 11263,
+      "completion": 1455,
+      "seconds": 14.21,
+      "error": null
+    },
+    {
+      "id": "t-ai1-13",
+      "calls": 2,
+      "prompt": 4656,
+      "completion": 1302,
+      "seconds": 11.44,
+      "error": null
+    },
+    {
+      "id": "t-ai1-14",
+      "calls": 3,
+      "prompt": 9188,
+      "completion": 2118,
+      "seconds": 13.78,
+      "error": null
+    },
+    {
+      "id": "t-gen-01",
+      "calls": 2,
+      "prompt": 5513,
+      "completion": 2017,
+      "seconds": 12.1,
+      "error": null
+    },
+    {
+      "id": "t-gen-02",
+      "calls": 5,
+      "prompt": 27370,
+      "completion": 4278,
+      "seconds": 28.05,
+      "error": null
+    },
+    {
+      "id": "t-gen-03",
+      "calls": 6,
+      "prompt": 34555,
+      "completion": 5576,
+      "seconds": 39.02,
+      "error": null
+    },
+    {
+      "id": "t-gen-04",
+      "calls": 2,
+      "prompt": 4296,
+      "completion": 1286,
+      "seconds": 9.63,
+      "error": null
+    },
+    {
+      "id": "t-gen-05",
+      "calls": 5,
+      "prompt": 17064,
+      "completion": 1470,
+      "seconds": 20.27,
+      "error": null
+    },
+    {
+      "id": "t-gen-06",
+      "calls": 3,
+      "prompt": 14983,
+      "completion": 2166,
+      "seconds": 19.26,
+      "error": null
+    },
+    {
+      "id": "t-gen-07",
+      "calls": 4,
+      "prompt": 18956,
+      "completion": 2737,
+      "seconds": 22.49,
+      "error": null
+    },
+    {
+      "id": "t-gen-08",
+      "calls": 3,
+      "prompt": 14030,
+      "completion": 2150,
+      "seconds": 15.18,
+      "error": null
+    },
+    {
+      "id": "t-gen-09",
+      "calls": 2,
+      "prompt": 7578,
+      "completion": 1780,
+      "seconds": 12.5,
+      "error": null
+    },
+    {
+      "id": "t-gen-10",
+      "calls": 3,
+      "prompt": 8279,
+      "completion": 1723,
+      "seconds": 12.3,
+      "error": null
+    },
+    {
+      "id": "t-gen-11",
+      "calls": 6,
+      "prompt": 27506,
+      "completion": 3749,
+      "seconds": 26.39,
+      "error": null
+    },
+    {
+      "id": "t-gen-12",
+      "calls": 2,
+      "prompt": 4818,
+      "completion": 1265,
+      "seconds": 7.08,
+      "error": null
+    },
+    {
+      "id": "t-gen-13",
+      "calls": 6,
+      "prompt": 25466,
+      "completion": 3288,
+      "seconds": 23.43,
+      "error": null
+    },
+    {
+      "id": "t-gen-14",
+      "calls": 4,
+      "prompt": 13813,
+      "completion": 2670,
+      "seconds": 16.7,
+      "error": null
+    },
+    {
+      "id": "t-gen-15",
+      "calls": 6,
+      "prompt": 30486,
+      "completion": 3072,
+      "seconds": 23.09,
+      "error": null
+    },
+    {
+      "id": "t-gen-16",
+      "calls": 3,
+      "prompt": 9986,
+      "completion": 2187,
+      "seconds": 16.3,
+      "error": null
+    },
+    {
+      "id": "t-gen-17",
+      "calls": 2,
+      "prompt": 5534,
+      "completion": 1324,
+      "seconds": 7.55,
+      "error": null
+    },
+    {
+      "id": "t-gen-18",
+      "calls": 3,
+      "prompt": 9833,
+      "completion": 1395,
+      "seconds": 11.76,
+      "error": null
+    },
+    {
+      "id": "t-gen-19",
+      "calls": 4,
+      "prompt": 16019,
+      "completion": 3405,
+      "seconds": 21.75,
+      "error": null
+    },
+    {
+      "id": "t-gen-20",
+      "calls": 3,
+      "prompt": 12267,
+      "completion": 2538,
+      "seconds": 13.47,
+      "error": null
+    },
+    {
+      "id": "t-gen-21",
+      "calls": 3,
+      "prompt": 12017,
+      "completion": 3560,
+      "seconds": 19.93,
+      "error": null
+    },
+    {
+      "id": "t-gen-22",
+      "calls": 3,
+      "prompt": 9362,
+      "completion": 1913,
+      "seconds": 14.4,
+      "error": null
+    },
+    {
+      "id": "t-gen-23",
+      "calls": 4,
+      "prompt": 16587,
+      "completion": 2317,
+      "seconds": 17.24,
+      "error": null
+    },
+    {
+      "id": "t-gen-24",
+      "calls": 3,
+      "prompt": 16091,
+      "completion": 2908,
+      "seconds": 16.93,
+      "error": null
+    },
+    {
+      "id": "t-gen-25",
+      "calls": 6,
+      "prompt": 25375,
+      "completion": 3184,
+      "seconds": 25.99,
+      "error": null
+    },
+    {
+      "id": "t-gen-26",
+      "calls": 5,
+      "prompt": 19619,
+      "completion": 2883,
+      "seconds": 19.99,
+      "error": null
+    },
+    {
+      "id": "t-gen-27",
+      "calls": 2,
+      "prompt": 3539,
+      "completion": 775,
+      "seconds": 7.52,
+      "error": null
+    },
+    {
+      "id": "t-gen-28",
+      "calls": 3,
+      "prompt": 7683,
+      "completion": 1174,
+      "seconds": 7.51,
+      "error": null
+    },
+    {
+      "id": "t-gen-29",
+      "calls": 3,
+      "prompt": 4832,
+      "completion": 1021,
+      "seconds": 8.19,
+      "error": null
+    },
+    {
+      "id": "t-gen-30",
+      "calls": 1,
+      "prompt": 793,
+      "completion": 350,
+      "seconds": 2.06,
+      "error": null
+    },
+    {
+      "id": "t-gen-31",
+      "calls": 4,
+      "prompt": 10480,
+      "completion": 1213,
+      "seconds": 12.62,
+      "error": null
+    },
+    {
+      "id": "t-gen-32",
+      "calls": 3,
+      "prompt": 8826,
+      "completion": 1751,
+      "seconds": 11.82,
+      "error": null
+    },
+    {
+      "id": "t-gen-33",
+      "calls": 4,
+      "prompt": 23935,
+      "completion": 3890,
+      "seconds": 19.42,
+      "error": null
+    },
+    {
+      "id": "t-gen-34",
+      "calls": 2,
+      "prompt": 4726,
+      "completion": 1200,
+      "seconds": 7.97,
+      "error": null
+    },
+    {
+      "id": "t-gen-35",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-gen-36",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-gen-37",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    }
+  ]
+}
