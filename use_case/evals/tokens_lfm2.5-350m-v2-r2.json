@@ -1,0 +1,417 @@
+{
+  "summary": {
+    "model": "hosted_vllm/ai1-lfm350m-v2-r2",
+    "n": 50,
+    "requests_that_called_the_model": 45,
+    "model_calls_total": 45,
+    "prompt_tokens_total": 23624,
+    "completion_tokens_total": 6149,
+    "tokens_per_request_mean": 595.5,
+    "tokens_per_request_p95": 842,
+    "prompt_tokens_per_request_mean": 472.5,
+    "completion_tokens_per_request_mean": 123.0,
+    "errors": 0
+  },
+  "requests": [
+    {
+      "id": "t-ai1-01",
+      "calls": 1,
+      "prompt": 584,
+      "completion": 122,
+      "seconds": 3.72,
+      "error": null
+    },
+    {
+      "id": "t-ai1-02",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-ai1-03",
+      "calls": 1,
+      "prompt": 556,
+      "completion": 201,
+      "seconds": 3.91,
+      "error": null
+    },
+    {
+      "id": "t-ai1-04",
+      "calls": 1,
+      "prompt": 496,
+      "completion": 124,
+      "seconds": 2.4,
+      "error": null
+    },
+    {
+      "id": "t-ai1-05",
+      "calls": 1,
+      "prompt": 510,
+      "completion": 132,
+      "seconds": 2.55,
+      "error": null
+    },
+    {
+      "id": "t-ai1-06",
+      "calls": 1,
+      "prompt": 382,
+      "completion": 45,
+      "seconds": 0.88,
+      "error": null
+    },
+    {
+      "id": "t-ai1-07",
+      "calls": 1,
+      "prompt": 396,
+      "completion": 48,
+      "seconds": 0.94,
+      "error": null
+    },
+    {
+      "id": "t-ai1-08",
+      "calls": 1,
+      "prompt": 570,
+      "completion": 173,
+      "seconds": 3.72,
+      "error": null
+    },
+    {
+      "id": "t-ai1-09",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-ai1-11",
+      "calls": 1,
+      "prompt": 584,
+      "completion": 122,
+      "seconds": 2.37,
+      "error": null
+    },
+    {
+      "id": "t-ai1-12",
+      "calls": 1,
+      "prompt": 411,
+      "completion": 99,
+      "seconds": 2.83,
+      "error": null
+    },
+    {
+      "id": "t-ai1-13",
+      "calls": 1,
+      "prompt": 429,
+      "completion": 77,
+      "seconds": 1.73,
+      "error": null
+    },
+    {
+      "id": "t-ai1-14",
+      "calls": 1,
+      "prompt": 513,
+      "completion": 165,
+      "seconds": 3.71,
+      "error": null
+    },
+    {
+      "id": "t-gen-01",
+      "calls": 1,
+      "prompt": 572,
+      "completion": 167,
+      "seconds": 3.79,
+      "error": null
+    },
+    {
+      "id": "t-gen-02",
+      "calls": 1,
+      "prompt": 718,
+      "completion": 225,
+      "seconds": 5.18,
+      "error": null
+    },
+    {
+      "id": "t-gen-03",
+      "calls": 1,
+      "prompt": 664,
+      "completion": 108,
+      "seconds": 2.53,
+      "error": null
+    },
+    {
+      "id": "t-gen-04",
+      "calls": 1,
+      "prompt": 620,
+      "completion": 141,
+      "seconds": 3.33,
+      "error": null
+    },
+    {
+      "id": "t-gen-05",
+      "calls": 1,
+      "prompt": 416,
+      "completion": 48,
+      "seconds": 1.16,
+      "error": null
+    },
+    {
+      "id": "t-gen-06",
+      "calls": 1,
+      "prompt": 588,
+      "completion": 155,
+      "seconds": 3.53,
+      "error": null
+    },
+    {
+      "id": "t-gen-07",
+      "calls": 1,
+      "prompt": 554,
+      "completion": 227,
+      "seconds": 5.07,
+      "error": null
+    },
+    {
+      "id": "t-gen-08",
+      "calls": 1,
+      "prompt": 636,
+      "completion": 326,
+      "seconds": 7.32,
+      "error": null
+    },
+    {
+      "id": "t-gen-09",
+      "calls": 1,
+      "prompt": 643,
+      "completion": 199,
+      "seconds": 4.47,
+      "error": null
+    },
+    {
+      "id": "t-gen-10",
+      "calls": 1,
+      "prompt": 556,
+      "completion": 201,
+      "seconds": 4.42,
+      "error": null
+    },
+    {
+      "id": "t-gen-11",
+      "calls": 1,
+      "prompt": 493,
+      "completion": 107,
+      "seconds": 2.29,
+      "error": null
+    },
+    {
+      "id": "t-gen-12",
+      "calls": 1,
+      "prompt": 492,
+      "completion": 53,
+      "seconds": 1.09,
+      "error": null
+    },
+    {
+      "id": "t-gen-13",
+      "calls": 1,
+      "prompt": 501,
+      "completion": 195,
+      "seconds": 3.73,
+      "error": null
+    },
+    {
+      "id": "t-gen-14",
+      "calls": 1,
+      "prompt": 497,
+      "completion": 23,
+      "seconds": 0.63,
+      "error": null
+    },
+    {
+      "id": "t-gen-15",
+      "calls": 1,
+      "prompt": 465,
+      "completion": 23,
+      "seconds": 0.58,
+      "error": null
+    },
+    {
+      "id": "t-gen-16",
+      "calls": 1,
+      "prompt": 553,
+      "completion": 79,
+      "seconds": 1.58,
+      "error": null
+    },
+    {
+      "id": "t-gen-17",
+      "calls": 1,
+      "prompt": 545,
+      "completion": 140,
+      "seconds": 2.68,
+      "error": null
+    },
+    {
+      "id": "t-gen-18",
+      "calls": 1,
+      "prompt": 495,
+      "completion": 111,
+      "seconds": 2.24,
+      "error": null
+    },
+    {
+      "id": "t-gen-19",
+      "calls": 1,
+      "prompt": 586,
+      "completion": 165,
+      "seconds": 3.31,
+      "error": null
+    },
+    {
+      "id": "t-gen-20",
+      "calls": 1,
+      "prompt": 494,
+      "completion": 237,
+      "seconds": 4.54,
+      "error": null
+    },
+    {
+      "id": "t-gen-21",
+      "calls": 1,
+      "prompt": 643,
+      "completion": 196,
+      "seconds": 4.02,
+      "error": null
+    },
+    {
+      "id": "t-gen-22",
+      "calls": 1,
+      "prompt": 498,
+      "completion": 129,
+      "seconds": 2.55,
+      "error": null
+    },
+    {
+      "id": "t-gen-23",
+      "calls": 1,
+      "prompt": 501,
+      "completion": 156,
+      "seconds": 2.96,
+      "error": null
+    },
+    {
+      "id": "t-gen-24",
+      "calls": 1,
+      "prompt": 588,
+      "completion": 141,
+      "seconds": 2.94,
+      "error": null
+    },
+    {
+      "id": "t-gen-25",
+      "calls": 1,
+      "prompt": 556,
+      "completion": 151,
+      "seconds": 2.87,
+      "error": null
+    },
+    {
+      "id": "t-gen-26",
+      "calls": 1,
+      "prompt": 506,
+      "completion": 120,
+      "seconds": 2.34,
+      "error": null
+    },
+    {
+      "id": "t-gen-27",
+      "calls": 1,
+      "prompt": 412,
+      "completion": 45,
+      "seconds": 0.89,
+      "error": null
+    },
+    {
+      "id": "t-gen-28",
+      "calls": 1,
+      "prompt": 488,
+      "completion": 159,
+      "seconds": 2.96,
+      "error": null
+    },
+    {
+      "id": "t-gen-29",
+      "calls": 1,
+      "prompt": 493,
+      "completion": 108,
+      "seconds": 2.1,
+      "error": null
+    },
+    {
+      "id": "t-gen-30",
+      "calls": 1,
+      "prompt": 406,
+      "completion": 51,
+      "seconds": 1.0,
+      "error": null
+    },
+    {
+      "id": "t-gen-31",
+      "calls": 1,
+      "prompt": 418,
+      "completion": 80,
+      "seconds": 1.5,
+      "error": null
+    },
+    {
+      "id": "t-gen-32",
+      "calls": 1,
+      "prompt": 503,
+      "completion": 76,
+      "seconds": 1.47,
+      "error": null
+    },
+    {
+      "id": "t-gen-33",
+      "calls": 1,
+      "prompt": 598,
+      "completion": 206,
+      "seconds": 3.87,
+      "error": null
+    },
+    {
+      "id": "t-gen-34",
+      "calls": 1,
+      "prompt": 495,
+      "completion": 293,
+      "seconds": 5.54,
+      "error": null
+    },
+    {
+      "id": "t-gen-35",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-gen-36",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "id": "t-gen-37",
+      "calls": 0,
+      "prompt": 0,
+      "completion": 0,
+      "seconds": 0.0,
+      "error": null
+    }
+  ]
+}

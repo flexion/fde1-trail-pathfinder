@@ -3,6 +3,8 @@
     uv run python use_case/evals/prompted_open.py --limit 3     # smoke test, saves nothing
     uv run python use_case/evals/prompted_open.py               # all 50, saves, compares to baseline.json
     uv run python use_case/evals/prompted_open.py --model ollama_chat/gemma4:e4b
+    uv run python use_case/evals/prompted_open.py --model hosted_vllm/ai1-lfm350m-r8 --api-base http://localhost:8008/v1 \
+        --name week8-finetuned-lfm2.5-350m-r8 --tuned                # a fine-tune, served by use_case/finetune/serve.py
     uv run python use_case/evals/prompted_open.py --gateway-model openai/bedrock/us.anthropic.claude-haiku-5-5 \
         --name baseline-haiku-5-5                                  # the closed model the deployed app calls
 
@@ -44,6 +46,7 @@ ap.add_argument("--baseline", default="baseline-haiku-5-5.json", help="file in u
 ap.add_argument("--api-base", default="http://localhost:11434", help="where the chat model is served")
 ap.add_argument("--limit", type=int, help="first N cases only: a smoke test, nothing is saved")
 ap.add_argument("--name", help="run name (default: week8-prompted-<model>)")
+ap.add_argument("--tuned", action="store_true", help="the model is a fine-tune (use_case/finetune/serve.py --adapter): recorded in the run's meta")
 args = ap.parse_args()
 
 # 1. The gateway, exactly as .env has it. override=False: nothing already exported is touched.
@@ -105,7 +108,7 @@ def main() -> None:
     report = h.run(
         cases, endpoint, {**SCORERS, HEADLINE: judge_related}, name=name,
         meta={"headline": HEADLINE, "system": "endpoint", "model": chat_model, "api_base": chat_base,
-              "thinking": "model default", "tuned": False, "measured": date.today().isoformat()},
+              "thinking": "model default", "tuned": args.tuned, "measured": date.today().isoformat()},
         progress=lambda i, n: print(f"  {i}/{n}", end="\r", flush=True),
     )
     seconds = [r.seconds for r in report.results]
