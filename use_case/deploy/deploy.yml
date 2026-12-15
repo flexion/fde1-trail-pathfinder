@@ -1,0 +1,70 @@
+# DRAFT release pipeline. It lives here, not in .github/workflows/, so it cannot run by accident.
+# It moves to .github/workflows/ when the code lands in the shared repository.
+
+name: deploy
+
+on:
+  push:
+    tags: ['v*']            # release on a version tag, not on every commit
+
+permissions:
+  id-token: write           # lets the job assume an AWS role without a stored key
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  IMAGE_REPO: pathfinder
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          enable-cache: true
+
+      - name: Test
+        run: |
+          uv sync --frozen --group dev
+          uv run --group dev python -m pytest tests/ -q
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Reports the comparison with the baseline in the log. It does not stop the release: run.py prints
+      # PASS or REGRESSION but always exits 0. A person reads it before approving. Whether this becomes an
+      # automatic stop is left open (see the rollout row in use_case/decisions.md).
+      - name: Evals (report only)
+        run: uv run python use_case/evals/run.py
+
+      - name: Log in to the registry
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-qemu-action@v3      # the task runs on ARM64; the runner is not
+      - uses: docker/setup-buildx-action@v3
+
+      # The Dockerfile expects the skills wiki (and optionally the embeddings cache) as a build context named
+      # `data`. It is not in git, so the path is a setting: WIKI_DATA_PATH, set when the pipeline is set up.
+      - name: Build and push
+        run: |
+          TAG=${GITHUB_REF#refs/tags/v}
+          docker buildx build --platform linux/arm64 --push \
+            --build-context data=${{ vars.WIKI_DATA_PATH }} \
+            -t ${{ steps.ecr.outputs.registry }}/$IMAGE_REPO:$TAG \
+            01_Product_Engineering/challenge
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Deploy
+        working-directory: use_case/deploy
+        run: |
+          terraform init -input=false
+          terraform apply -input=false -auto-approve -var image_tag=$TAG
+          # waits until ECS reports the new deployment steady; a failed health check rolls it back
+          aws ecs wait services-stable --cluster $IMAGE_REPO --services $IMAGE_REPO
