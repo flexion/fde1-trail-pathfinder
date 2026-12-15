@@ -223,6 +223,7 @@ means nobody has been asked (2026-12-14).
 | Model access: Claude Haiku 5.5 and Titan embeddings enabled on Bedrock in the client's account | Flexion, during the account setup | Done as part of the initial account setup | The client's account in place. No client approval is required. |
 | Data sign-off: what data the app may process, whether it must stay in a region, and how long prompts and answers may be kept | The client's product owner and the Flexion product owner | Unknown, not asked yet | A description of what the app receives (free text typed by a job seeker, no user information) and what it logs |
 | Integration with the parent application | The other Flexion team that owns it. Our changes go into their repository. | Unknown, not estimated yet | The agreed way the parent calls our service, which is decided at a later time |
+| On-call and support once the app is live | Unknown, not asked yet | Unknown, not asked yet | Who gets alerted and how, and a runbook |
 
 ### What the account told us that the checklist does not ask
 
