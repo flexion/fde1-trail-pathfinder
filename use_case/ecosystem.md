@@ -210,6 +210,20 @@ rest of the application. *Stated by the course team on 2026-12-14. Not yet confi
 | 29 | Process | Who is on call for it once it is live? | Unknown. No on-call arrangement for the prototype is known. | Unknown |
 | 30 | Process | What is the rollback procedure? | The service rolls back automatically if the new task fails its health checks. A deploy takes about eight minutes. Tags are mutable, so rolling back to a known image relies on the task definition revision, not the tag. **Stated:** production will use the same standard ECS rollback process. | Confirmed (our deployment) for today; Stated for production |
 
+### The checkpoint map
+
+The gates the app has to pass, who owns each, how long it takes, and what unblocks it. "Unknown, not asked yet"
+means nobody has been asked (2026-12-14).
+
+| What | Who | How long | What they need |
+| --- | --- | --- | --- |
+| Initial deployment: set up the client's AWS account and deploy to it with our infrastructure-as-code | Flexion, with the client's account owner | Unknown for this client, not estimated yet | The client's go-ahead to create the account, plus our infrastructure code, the container image, the manifests and `deployment.md` |
+| Each later release | Flexion manages the deployment. The client's product owners and the Flexion product owner sign off first. | About 8 minutes to deploy once signed off (measured on the prototype) | The new feature tested, the evals passed, and product owner sign-off |
+| Network path: a private subnet, a VPC endpoint to Bedrock, and only the parent application allowed to call us | Flexion. Our changes go into the same repository the other Flexion team works in, so that team reviews and merges them. | Unknown, not estimated yet | The agreed way the parent application calls our service, which is decided at a later time |
+| Model access: Claude Haiku 5.5 and Titan embeddings enabled on Bedrock in the client's account | Flexion, during the account setup | Done as part of the initial account setup | The client's account in place. No client approval is required. |
+| Data sign-off: what data the app may process, whether it must stay in a region, and how long prompts and answers may be kept | The client's product owner and the Flexion product owner | Unknown, not asked yet | A description of what the app receives (free text typed by a job seeker, no user information) and what it logs |
+| Integration with the parent application | The other Flexion team that owns it. Our changes go into their repository. | Unknown, not estimated yet | The agreed way the parent calls our service, which is decided at a later time |
+
 ### What the account told us that the checklist does not ask
 
 - The task role is narrow on purpose, so a compromised app could call only the two Bedrock models.
