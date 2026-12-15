@@ -225,6 +225,26 @@ means nobody has been asked (2026-12-14).
 | Integration with the parent application | The other Flexion team that owns the parent application, until our code is in the same repository. After that it is one team. | Unknown, not estimated yet | The agreed way the parent calls our service, which is decided at a later time |
 | On-call and support once the app is live | Unknown, not asked yet | Unknown, not asked yet | Who gets alerted and how, and a runbook |
 
+### Egress probe from the deployment target
+
+**Egress probe from the deployment target (2026-12-14).** Run from a one-off task in the sandbox account, on the
+prototype's network, which allows all outbound traffic. All 7 Week 1 hosts and the Bedrock runtime host were
+reachable (DNS and TLS ok), and every certificate issuer was a public CA, so there is no TLS interception. This
+matches the Week 1 laptop run. It is the prototype's network, not the client's. The check was written inline because
+`helpers/preflight.py` is not in the image. Production, in a private subnet with a Bedrock VPC endpoint, is expected
+to reach Bedrock only. That has not been tested, and needs a run in the client's account once it is set up.
+
+| Host | DNS | TLS | Issuer |
+| --- | :---: | :---: | --- |
+| pypi.org | ok | ok | GlobalSign |
+| files.pythonhosted.org | ok | ok | GlobalSign |
+| api.openai.com | ok | ok | Google Trust Services |
+| cdn.jsdelivr.net | ok | ok | Sectigo |
+| huggingface.co | ok | ok | Amazon |
+| registry-1.docker.io | ok | ok | Amazon |
+| github.com | ok | ok | Sectigo |
+| Bedrock runtime (the app's model host) | ok | ok | Amazon |
+
 ### What the account told us that the checklist does not ask
 
 - The task role is narrow on purpose, so a compromised app could call only the two Bedrock models.
